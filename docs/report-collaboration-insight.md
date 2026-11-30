@@ -242,3 +242,51 @@ Las siguientes capturas corresponden a la actividad registrada en GitHub durante
 ![Commits de DerDFHE en vitaltrek-backend](../assets/images/chapter-5/av2-backend-commits-derdfhe.png)
 
 *Figura 21. Commits de `DerDFHE` (Herrera Enriquez, Diego Fernando) en `develop`: Safety Monitoring.*
+
+## TB2 — Colaboración en los repositorios de la organización
+
+Durante TB2 (Sprint 4), el equipo trabajó en los cuatro repositorios de la organización aplicando GitFlow: una feature branch por bounded context integrada en `develop` mediante Pull Request, y ramas `release/*` para publicar las versiones finales. El informe se completó en la rama `docs/tb2-final-report`, creada desde `develop` para la revisión final frente al enunciado y la incorporación de las evidencias del Sprint 4, en coherencia con las versiones 4.0 y 4.1 del Registro de Versiones. Los datos de esta sección se consultaron en GitHub el 30 de noviembre de 2026 y comprenden la actividad desde el 14 de noviembre de 2026, es decir, posterior a la entrega AV2.
+
+### Repositorios de la organización
+
+| Repositorio | Versiones publicadas al cierre de TB2 | Commits en TB2 (sin merges) | Pull Requests integrados en TB2 |
+| --- | --- | ---: | --- |
+| [report](https://github.com/1ASI0729-2620-16712-G4-Nexatech/report) | — | 11 | Rama `docs/tb2-final-report` hacia `develop` |
+| [landing-page](https://github.com/1ASI0729-2620-16712-G4-Nexatech/landing-page) | `v1.0.0`, `v1.1.0`, `v1.2.0` | Release `v1.2.0` (sección 5.2.4.7) | Release `v1.2.0` |
+| [web-applications](https://github.com/1ASI0729-2620-16712-G4-Nexatech/web-applications) | `v1.1.0`, `v1.1.1`, `v1.2.0` | 17 | 7 ([#19](https://github.com/1ASI0729-2620-16712-G4-Nexatech/web-applications/pull/19) a [#25](https://github.com/1ASI0729-2620-16712-G4-Nexatech/web-applications/pull/25)) y Release `v1.2.0` |
+| [vitaltrek-backend](https://github.com/1ASI0729-2620-16712-G4-Nexatech/vitaltrek-backend) | `v1.0.0`, `v1.1.0` | 41 | 11 ([#17](https://github.com/1ASI0729-2620-16712-G4-Nexatech/vitaltrek-backend/pull/17) a [#27](https://github.com/1ASI0729-2620-16712-G4-Nexatech/vitaltrek-backend/pull/27)) y Release `v1.1.0` |
+
+### Commits por integrante y repositorio
+
+| Integrante | report | landing-page | web-applications | vitaltrek-backend | Total |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Cayanchi Avila, Milenko Rubén (`MaxghZZ`) | 1 | — | 4 | 7 | 12 |
+| León Naupari, Jorge Mateo (`mateool10`) | — | — | 5 | 7 | 12 |
+| Mendoza Blanco, Ariel Roberto (`Trepequiper`) | — | — | — | 13 | 13 |
+| Rodriguez Rojas, Miler Alexander (`maxrodev`) | 9 | — | 2 | 4 | 15 |
+| Herrera Enriquez, Diego Fernando (`DerDFHE`) | 1 | — | 6 | 10 | 17 |
+| **Total** | **11** | **—** | **17** | **41** | **69** |
+
+Los commits de `mateool10` incluyen los registrados con el nombre `Jorge Leon`, y los de `DerDFHE`, los registrados con el nombre `Diego Herrera`. En `vitaltrek-backend`, varios Pull Requests de `MaxghZZ` se integraron como un único commit por feature branch, por lo que su número de commits es menor que su número de Pull Requests.
+
+### Elaboración del informe en TB2
+
+| Integrante | Aporte al informe en TB2 |
+| --- | --- |
+| Cayanchi Avila, Milenko Rubén (`MaxghZZ`) | Actualización de las User Stories del capítulo II. |
+| Herrera Enriquez, Diego Fernando (`DerDFHE`) | Redacción de la sección 5.2.4 (Sprint 4): planificación, Sprint Backlog, evidencias de desarrollo, documentación de servicios y atención de los problemas de la evaluación heurística. |
+| Rodriguez Rojas, Miler Alexander (`maxrodev`) | Revisión del informe frente al enunciado; evidencias en imagen del Sprint 4; actualización de las secciones 5.1, 5.3 y 5.4, del capítulo IV, de Conclusiones, Anexos, Student Outcome, Registro de Versiones y de esta sección. |
+| León Naupari, Jorge Mateo (`mateool10`) | Contenido técnico de Incident Response, información de salud y códigos de guía documentado en las secciones 5.2.4 y 5.3.3. |
+| Mendoza Blanco, Ariel Roberto (`Trepequiper`) | Contenido técnico del adaptador de Resend y del cierre del tour documentado en la sección 5.2.4. |
+
+### Evidencia de colaboración en TB2
+
+Las evidencias de los repositorios de producto en TB2 se presentan en las secciones 5.2.4.4 y 5.2.4.8. A continuación se muestran las del repositorio del informe.
+
+![Commits del repositorio report durante TB2](../assets/images/chapter-5/tb2-report-commits.png)
+
+*Figura 22. Historial de commits del repositorio report durante TB2.*
+
+![GitHub Insights del repositorio report durante TB2](../assets/images/chapter-5/tb2-report-insights.png)
+
+*Figura 23. GitHub Insights (Contributors) del repositorio report.*
