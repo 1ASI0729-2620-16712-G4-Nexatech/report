@@ -528,6 +528,9 @@ La sesión se desarrolló en Miro. El tablero está compartido en modo lectura p
 | BC 04. Safety Monitoring | Oficina              | Evaluar retrasos, anomalías y desviaciones, y levantar alertas tempranas.        |
 | BC 05. Incident Response | Campo y oficina      | Confirmar la incidencia, notificar y escalar a la entidad de rescate.            |
 | BC 06. Tour Closure      | Retorno              | Cerrar la expedición, liberar los wearables y consolidar el recorrido.           |
+| BC 07. Identity and Access Management (IAM) | Transversal | Registrar agencias y usuarios, autenticar con JWT y autorizar cada operación por rol y por agencia. |
+
+El bounded context IAM corresponde al sub-dominio genérico *Identity and Access Management* indicado para plataformas SaaS. No forma parte del flujo operativo del tour, por lo que no aparece en el tablero de Design-Level EventStorming, pero se incorporó como bounded context independiente durante la implementación del RESTful Web Services (Sprints 3 y 4), ya que todos los demás contextos dependen de la identidad, el rol y la agencia del usuario autenticado.
 
 #### BC 01. Expedition Setup
 
@@ -690,7 +693,7 @@ El diagrama de componentes traduce los eventos identificados en el Design-Level 
 ![Diagrama de componentes](../assets/images/chapter-4/c4/component_diagram.png)
 
 ## 4.7. Software Object-Oriented Design.
-Esta sección presenta el diseño orientado a objetos propuesto para **VitalTrek**. Debido a que el proyecto se encuentra en la etapa de planificación correspondiente a AV1, los modelos representan el diseño conceptual que guiará la implementación posterior y no una estructura derivada de código existente.
+Esta sección presenta el diseño orientado a objetos de **VitalTrek**. Los modelos se elaboraron en AV1 como diseño conceptual previo a la implementación, y guiaron la construcción del RESTful Web Services en los Sprints 3 y 4. Las diferencias entre este diseño y la implementación final (por ejemplo, el bounded context IAM y las tablas añadidas en el Sprint 4) se resumen en la sección 4.8.3.
 
 El diseño toma como base las User Stories definidas en el capítulo III, el Ubiquitous Language, los eventos y agregados identificados mediante Design-Level EventStorming, y las responsabilidades establecidas en los diagramas C4. Para mantener límites claros entre responsabilidades, las clases se organizan según los seis bounded contexts identificados: **Expedition Setup**, **Field Tracking**, **Checkpoint Sync**, **Safety Monitoring**, **Incident Response** y **Tour Closure**.
 
@@ -781,7 +784,7 @@ Este bounded context controla el cierre formal de la expedición y la consolidac
 
 `ITourSummarySource` define el contrato para consultar la información necesaria desde los demás bounded contexts. `ITourSummaryRepository` abstrae la persistencia del resumen y `IWearableInventoryPort` comunica la devolución del dispositivo al inventario correspondiente. `ClosureStatus` restringe los estados permitidos durante la consolidación y cierre del tour.
 
-En conjunto, los seis diagramas mantienen separación de responsabilidades y trazabilidad con el flujo operativo definido para VitalTrek. Los aggregate roots controlan las reglas de cada bounded context; las interfaces aíslan el dominio de la infraestructura; y los value objects permiten intercambiar información sin compartir directamente los modelos internos de otros contextos. Este diseño servirá como base para la implementación posterior de la RESTful API con ASP.NET Core, C# y Entity Framework Core.
+En conjunto, los seis diagramas mantienen separación de responsabilidades y trazabilidad con el flujo operativo definido para VitalTrek. Los aggregate roots controlan las reglas de cada bounded context; las interfaces aíslan el dominio de la infraestructura; y los value objects permiten intercambiar información sin compartir directamente los modelos internos de otros contextos. Este diseño sirvió como base para la implementación del RESTful Web Services con ASP.NET Core, C# y Entity Framework Core, en la que cada bounded context se organiza en las capas `Domain`, `Application`, `Infrastructure` e `Interfaces`, y se comunica con los demás mediante fachadas de capa anticorrupción (ACL).
 
 
 ## 4.8. Database Design.
@@ -800,7 +803,7 @@ El diseño de base de datos de VitalTrek define una estructura relacional en MyS
 
 Una agencia puede emplear varios usuarios, pero cada usuario pertenece a una única agencia. La autorización basada en roles se implementa mediante el campo `role`; las reglas funcionales definen qué vistas y acciones puede usar cada rol en la Operations Web Application.
 
-### B. Configuración de rutas y seguridad
+#### B. Configuración de rutas y seguridad
 
 | Tabla                   | Propósito                                                                     | Claves y atributos relevantes                                                                                                                            |
 | ----------------------- | ----------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -812,7 +815,7 @@ Una agencia puede emplear varios usuarios, pero cada usuario pertenece a una ún
 
 Una agencia puede crear varias rutas. Cada ruta puede contener varias notas, checkpoints y grupos de expedición. Los checkpoints están ordenados dentro de su ruta y poseen un identificador Bluetooth único para asociar la sincronización de telemetría con el punto físico correcto. Cada checkpoint tiene una ventana de tiempo esperada que sirve como insumo para detectar retrasos.
 
-### C. Participantes y recursos de expedición
+#### C. Participantes y recursos de expedición
 
 | Tabla                | Propósito                                                                     | Claves y atributos relevantes                                                                                                                         |
 | -------------------- | ----------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -824,7 +827,7 @@ Una agencia puede crear varias rutas. Cada ruta puede contener varias notas, che
 
 Un grupo de expedición pertenece a una agencia, utiliza una ruta y tiene un Field Guide asignado. Un turista puede participar en diferentes grupos a lo largo del tiempo, mientras que un grupo contiene varios turistas. La tabla `expedition_members` evita repetir información y mantiene el historial de la asignación de wearables por expedición.
 
-### D. Telemetría y monitoreo de seguridad
+#### D. Telemetría y monitoreo de seguridad
 
 | Tabla               | Propósito                                                                       | Claves y atributos relevantes                                                                                                                     |
 | ------------------- | ------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -835,7 +838,7 @@ Cada registro de telemetría pertenece a un miembro de expedición y se sincroni
 
 Los tipos de alerta permitidos son `delay`, `route_deviation`, `vital_sign` y `coverage_gap`. Las prioridades son `low`, `medium`, `high` y `critical`; los estados posibles son `open`, `acknowledged`, `resolved` y `escalated`.
 
-### E. Incidentes, notificaciones y rescate
+#### E. Incidentes, notificaciones y rescate
 
 | Tabla                  | Propósito                                                                                | Claves y atributos relevantes                                                                                                                        |
 | ---------------------- | ---------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -870,3 +873,21 @@ La tabla `notifications` permite guardar comunicaciones enviadas por correo, pus
 
 
 ![Diagrama de base de datos](../assets/images/chapter-4/baseDatos.png)
+
+*Figura 4.8.1. Database Diagram de VitalTrek (diseño de AV1).*
+
+### 4.8.3. Esquema implementado en el RESTful Web Services (versión final)
+
+El diseño de las secciones 4.8.1 y 4.8.2 se elaboró en AV1. Durante los Sprints 3 y 4, la persistencia se implementó con Entity Framework Core sobre MySQL mediante 14 migraciones versionadas en el repositorio [vitaltrek-backend](https://github.com/1ASI0729-2620-16712-G4-Nexatech/vitaltrek-backend), con nombres de tablas y columnas en `snake_case`. El esquema final consta de 23 tablas, agrupadas por bounded context. La tabla siguiente resume ese esquema y las diferencias con el diseño inicial.
+
+| Bounded context | Tablas implementadas | Cambios respecto del diseño de AV1 |
+| --- | --- | --- |
+| IAM | `agencies`, `users` | El rol admite además `adventure_tourist`; `users` se vincula opcionalmente a un guía (`field_guide_id`) o a un participante mediante su documento de identidad. |
+| Expedition Setup | `routes`, `checkpoints`, `expected_time_windows`, `route_notes`, `safety_protocols`, `field_guides`, `expedition_groups`, `manifest_entries`, `wearable_devices`, `participant_preparations` | `adventure_tourists` y `expedition_members` se reemplazan por `manifest_entries` y `participant_preparations`, que concentran el wearable asignado, el contacto de emergencia, el consentimiento y, desde el Sprint 4, la información de salud opcional (`health_notes`). `field_guides` se separa de `users` e incorpora un código operativo único por agencia (`code`). Las ventanas de tiempo se definen por tramo entre dos checkpoints. |
+| Field Tracking | `tracking_sessions`, `telemetry_records` | Se agrega la sesión de seguimiento, con una sola sesión activa por grupo. En el Sprint 4, `telemetry_records` incorpora `client_record_id` (índice único por sesión para la ingesta idempotente), `member_id`, `heart_rate`, `battery` y `deviation_meters`. |
+| Checkpoint Sync | `checkpoint_passages`, `sync_batches`, `sync_batch_records` | Se agregan el paso por checkpoint (único por sesión y checkpoint) y, en el Sprint 4, los lotes de sincronización offline con índices únicos por `client_batch_id` y por registro. |
+| Safety Monitoring | `early_warning_alerts` | Reemplaza a `safety_alerts`. En el Sprint 4 incorpora la regla aplicada (`rule`), la evidencia (`evidence_observed_value`, `evidence_expected_minimum`, `evidence_expected_maximum`, `evidence_unit`, `evidence_source_record_id`) con una clave única (`evidence_key`) y los autores de cada transición. |
+| Incident Response | `incidents`, `incident_status_changes`, `evacuation_actions`, `incident_notifications` | `notifications` se reemplaza por `incident_notifications`, que registra el proveedor (Resend), `provider_message_id`, el número de intentos y las fechas de aceptación, entrega o fallo. `rescue_coordinations` se reemplaza por `evacuation_actions`, y el historial de transiciones se guarda en `incident_status_changes`. |
+| Tour Closure | `tour_summaries` | Tabla nueva que persiste el resumen del tour calculado en el servidor, con su estado `Draft` o `Published`. |
+
+Las tablas principales de cada bounded context incluyen `agency_id`, que aísla los datos de cada agencia. Entre bounded contexts, las consultas se realizan mediante fachadas ACL; a nivel de base de datos se mantienen solo las claves foráneas necesarias para la integridad, como `tracking_sessions` → `expedition_groups` y `telemetry_records` → `manifest_entries`.
