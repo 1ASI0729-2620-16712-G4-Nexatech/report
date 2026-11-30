@@ -1502,7 +1502,7 @@ Los cambios del RESTful Web Services y de su integración con las Web Applicatio
 | [web-applications](https://github.com/1ASI0729-2620-16712-G4-Nexatech/web-applications) | [#24](https://github.com/1ASI0729-2620-16712-G4-Nexatech/web-applications/pull/24) | Integración de incidentes, información de salud y alta de guías con cuenta | `mateool10` | `feature/incident-workflow-integration → develop` | 2026-11-27 | Integrado |
 | [web-applications](https://github.com/1ASI0729-2620-16712-G4-Nexatech/web-applications) | [#25](https://github.com/1ASI0729-2620-16712-G4-Nexatech/web-applications/pull/25) | Cierre del tour y resúmenes | `MaxghZZ` | `feature/tour-closure-completion → develop` | 2026-11-29 | Integrado |
 
-Las siguientes capturas de GitHub respaldan la evidencia de desarrollo del Sprint 4: los Pull Requests integrados en `vitaltrek-backend` y `web-applications` (uno por bounded context), las ramas de funcionalidad y el historial de commits de los tres repositorios.
+Las siguientes capturas de GitHub respaldan la evidencia de desarrollo del Sprint 4: los Pull Requests integrados en `vitaltrek-backend` y `web-applications` (uno por bounded context), las ramas de funcionalidad y el historial de commits de `develop` en ambos repositorios.
 
 ![Pull Requests de vitaltrek-backend del Sprint 4](../assets/images/chapter-5/sprint4-backend-prs.png)
 
@@ -1510,7 +1510,7 @@ Las siguientes capturas de GitHub respaldan la evidencia de desarrollo del Sprin
 
 ![Ramas de vitaltrek-backend del Sprint 4](../assets/images/chapter-5/sprint4-backend-branches.png)
 
-*Figura 5.2.4.4-2. Ramas `feature/*` y `release/v1.1.0` de `vitaltrek-backend` con su Pull Request asociado.*
+*Figura 5.2.4.4-2. Ramas `feature/*` de `vitaltrek-backend` creadas en el Sprint 4, con su Pull Request asociado y su avance respecto de `main`.*
 
 ![Commits de vitaltrek-backend del Sprint 4](../assets/images/chapter-5/sprint4-backend-commits.png)
 
@@ -1523,10 +1523,6 @@ Las siguientes capturas de GitHub respaldan la evidencia de desarrollo del Sprin
 ![Commits de web-applications del Sprint 4](../assets/images/chapter-5/sprint4-webapp-commits.png)
 
 *Figura 5.2.4.4-5. Historial de commits de la rama `develop` de `web-applications` durante el Sprint 4.*
-
-![Commits de landing-page del Sprint 4](../assets/images/chapter-5/sprint4-landing-commits.png)
-
-*Figura 5.2.4.4-6. Historial de commits de `landing-page` con la versión final `v1.2.0`.*
 
 #### 5.2.4.5. Execution Evidence for Sprint Review
 
@@ -1548,55 +1544,67 @@ La validación funcional del Sprint 4 cubre los escenarios principales de las hi
 | US31 y US32 | Cerrar el tour con alertas activas y con un incidente abierto; luego reconocer las alertas, cerrar el incidente, cerrar el tour con la devolución de los wearables y consultar el Tour Summary. | Con alertas activas o incidentes abiertos el cierre responde `409`; resueltos ambos, el tour se cierra con `201` y el resumen muestra participantes, checkpoints, alertas e incidentes. |
 | Mejoras por validación | Registrar una ruta con duración en días y horas, ventanas en horas y minutos, información de salud del participante y un guía con su cuenta. | Los valores se convierten correctamente, la ruta en borrador indica sus requisitos pendientes y el guía se identifica por su código operativo. |
 
-A continuación se presentan capturas del recorrido realizado sobre las versiones desplegadas con las cuentas de demostración de Operations Administrator, Field Guide y Adventure Tourist.
+A continuación se presentan capturas del recorrido completo de una expedición con las cuentas de demostración de Operations Administrator, Field Guide y Adventure Tourist. Las capturas se tomaron el 30 de noviembre de 2026 ejecutando en un entorno local la rama `develop` del RESTful Web Services y de las Web Applications, que corresponde al contenido de las Releases `v1.1.0` y `v1.2.0`, con una base de datos MySQL nueva cargada con los datos de demostración.
 
 ![Inicio del tour](../assets/images/chapter-5/sprint4-exec-01.png)
 
-*Figura 5.2.4.5-1. Inicio del Adventure Tour por el Field Guide asignado: la sesión de seguimiento se crea en estado activo (US17).*
+*Figura 5.2.4.5-1. Inicio del Adventure Tour por la Field Guide asignada (`guide@vitaltrek.demo`): el grupo `Huayhuash Summit Team` pasa a estado En curso y se habilita el seguimiento en campo (US17).*
 
 ![Captura offline de telemetría](../assets/images/chapter-5/sprint4-exec-02.png)
 
-*Figura 5.2.4.5-2. Telemetría capturada sin cobertura en la cola local de las Web Applications, pendiente de sincronizar (US18 y TS08).*
+*Figura 5.2.4.5-2. Lecturas de telemetría y llegada al checkpoint guardadas localmente en el dispositivo del guía, pendientes de sincronización: tres registros, entre ellos una frecuencia cardiaca de 165 lpm (US18 y TS08).*
 
 ![Sincronización del lote en el checkpoint](../assets/images/chapter-5/sprint4-exec-03.png)
 
-*Figura 5.2.4.5-3. Sincronización del lote offline en el checkpoint con lecturas aceptadas, duplicadas y rechazadas (US21 y US22).*
+*Figura 5.2.4.5-3. Sincronización del lote en `Llamac Base Camp`: el servidor acepta los tres registros, sin duplicados ni rechazados, y marca el lote como Evaluado (US21 y US22).*
 
 ![Progreso del grupo](../assets/images/chapter-5/sprint4-exec-04.png)
 
-*Figura 5.2.4.5-4. Progreso del grupo para el Operations Administrator: checkpoints confirmados, siguiente checkpoint y porcentaje estimado (US20 y US23).*
+*Figura 5.2.4.5-4. Seguimiento de progreso para el Operations Administrator: 20 % de avance, 1 de 5 checkpoints confirmados y `Laguna Mituco` como siguiente checkpoint (US20 y US23).*
 
-![Panel de alertas tempranas](../assets/images/chapter-5/sprint4-exec-05.png)
+![Panel de operaciones](../assets/images/chapter-5/sprint4-exec-05.png)
 
-*Figura 5.2.4.5-5. Early Warning Alerts generadas por el servidor en el panel de operaciones, ordenadas por prioridad (US24 y US25).*
+*Figura 5.2.4.5-5. Panel de operaciones con la Early Warning Alert activa generada por el servidor tras la sincronización (US25).*
 
-![Detalle de la alerta](../assets/images/chapter-5/sprint4-exec-06.png)
+![Alertas tempranas](../assets/images/chapter-5/sprint4-exec-06.png)
 
-*Figura 5.2.4.5-6. Detalle de una alerta con su regla, evidencia, hora de captura y trazabilidad, en el espacio del Field Guide (US26).*
+*Figura 5.2.4.5-6. Detalle de la alerta `Anomalía en signos vitales`: regla aplicada, valor observado de 165 bpm frente al rango base de 50 a 140 bpm, prioridad alta y acciones de reconocer o descartar (US24 y US26).*
 
 ![Confirmación del incidente](../assets/images/chapter-5/sprint4-exec-07.png)
 
-*Figura 5.2.4.5-7. Confirmación del incidente por el Field Guide, con su registro en el historial de transiciones (US27).*
+*Figura 5.2.4.5-7. Incidente médico reportado por la Field Guide a partir de la alerta y confirmado en campo, con su historial de transiciones (US27).*
 
 ![Declaración de emergencia y notificación](../assets/images/chapter-5/sprint4-exec-08.png)
 
-*Figura 5.2.4.5-8. Declaración de la emergencia y envío de la notificación por correo mediante Resend, con su estado de entrega (US28 y US29).*
+*Figura 5.2.4.5-8. Emergencia declarada por el Operations Administrator y solicitud de notificación por correo a una cuenta autorizada del personal (US28 y US29). En el entorno local no se configuró la clave de Resend, por lo que la notificación queda registrada en estado Pendiente con el código `provider_not_configured`; el envío real mediante Resend se evidencia en la sección 5.2.4.7.*
 
 ![Registro de la evacuación](../assets/images/chapter-5/sprint4-exec-09.png)
 
-*Figura 5.2.4.5-9. Registro de una acción de evacuación del incidente (US30).*
+*Figura 5.2.4.5-9. Acción de evacuación registrada por la Field Guide, con su hora de captura y de recepción en el servidor (US30).*
 
 ![Cierre del tour y Tour Summary](../assets/images/chapter-5/sprint4-exec-10.png)
 
-*Figura 5.2.4.5-10. Cierre del tour con la devolución de los wearables y consulta del Tour Summary (US31 y US32).*
+*Figura 5.2.4.5-10. Tour Summary generado al cerrar la expedición con la devolución de los cinco wearables: 5 participantes, 1 de 5 checkpoints, 1 alerta reconocida y 1 incidente cerrado (US31 y US32).*
 
-![Mejoras de la configuración de rutas](../assets/images/chapter-5/sprint4-exec-11.png)
+![Duración de la ruta en días y horas](../assets/images/chapter-5/sprint4-exec-11.png)
 
-*Figura 5.2.4.5-11. Ruta en borrador con sus requisitos pendientes, duración en días y horas y ventanas de tiempo en horas y minutos (Problemas #1, #2 y #4 de la sección 5.3.3).*
+*Figura 5.2.4.5-11. Formulario de nueva ruta con la duración estimada en días y horas (Problema #4 de la sección 5.3.3).*
 
-![Información de salud y alta del guía](../assets/images/chapter-5/sprint4-exec-12.png)
+![Ventanas de tiempo en horas](../assets/images/chapter-5/sprint4-exec-12.png)
 
-*Figura 5.2.4.5-12. Información de salud opcional del participante y alta del guía con su código operativo y su cuenta en un mismo flujo (Problemas #3, #5 y #6 de la sección 5.3.3).*
+*Figura 5.2.4.5-12. Ventanas de tiempo esperadas de cada tramo expresadas en horas (Problema #1 de la sección 5.3.3).*
+
+![Requisitos de la ruta en borrador](../assets/images/chapter-5/sprint4-exec-13.png)
+
+*Figura 5.2.4.5-13. Listado de rutas en el que la ruta en borrador `Ausangate Rainbow Circuit` indica el paso pendiente para habilitarla (Problema #2 de la sección 5.3.3).*
+
+![Información de salud del participante](../assets/images/chapter-5/sprint4-exec-14.png)
+
+*Figura 5.2.4.5-14. Información de salud opcional registrada por la Adventure Tourist en su preparación (Problema #3 de la sección 5.3.3).*
+
+![Cuentas y guías](../assets/images/chapter-5/sprint4-exec-15.png)
+
+*Figura 5.2.4.5-15. Alta del guía en dos pasos consecutivos (perfil y cuenta) y código operativo de cada guía (`GU-001` a `GU-004`) (Problemas #5 y #6 de la sección 5.3.3).*
 
 **Video de navegación del Sprint 4:** [upc-pre-202620-1asi0730-16712-nexatech-productnavigation-sprint-4](PENDIENTE-URL-VIDEO-NAVEGACION-SPRINT-4)
 
@@ -1656,7 +1664,7 @@ A continuación se muestran capturas de la interacción con la documentación en
 
 ![Documentación del VitalTrek Platform API v1.1.0 en Scalar](../assets/images/chapter-5/sprint4-scalar-home.png)
 
-*Figura 5.2.4.6-1. Documentación de la versión `v1.1.0` del VitalTrek Platform API publicada con Scalar en Render, con los 80 endpoints agrupados por bounded context.*
+*Figura 5.2.4.6-1. Documentación del VitalTrek Platform API en Scalar, ejecutado en local desde la rama `develop`, con los 80 endpoints agrupados por recurso.*
 
 ![Registro de la información de salud del participante](../assets/images/chapter-5/sprint4-scalar-health-information.png)
 
@@ -1801,7 +1809,7 @@ Durante el Sprint 4, el equipo trabajó sobre los repositorios [vitaltrek-backen
 
 ![Commits del repositorio vitaltrek-backend durante el Sprint 4](../assets/images/chapter-5/sprint4-commits-backend.png)
 
-*Figura 5.2.4.8-1. Commits del repositorio vitaltrek-backend durante el Sprint 4.*
+*Figura 5.2.4.8-1. Commits de la rama `develop` del repositorio vitaltrek-backend entre el 14 y el 30 de noviembre de 2026, con el autor de cada uno.*
 
 ![GitHub Insights del repositorio vitaltrek-backend durante el Sprint 4](../assets/images/chapter-5/sprint4-insights-backend.png)
 
