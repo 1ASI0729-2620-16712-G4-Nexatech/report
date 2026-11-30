@@ -2226,40 +2226,30 @@ Los seis problemas identificados se incorporaron al Sprint 4 como tasks de mejor
 
 El Video About-the-Product presenta VitalTrek a los visitantes del Landing Page que desean conocer el modelo de negocio y las características principales de la solución, así como a los usuarios de las Web Applications que desean conocer cómo realizar las tareas soportadas por el producto. El video resume el problema de supervisión de grupos en zonas sin cobertura, la propuesta de valor de VitalTrek para agencias y turistas, y muestra escenas de interacción con el Landing Page y la Web Application. Incluye al menos una opinión de un participante de cada segmento objetivo obtenida en las entrevistas de validación. El tono es serio, cercano y sereno, consistente con el tono de comunicación definido en las Style Guidelines de la sección 4.1.1.
 
-La primera versión del video se publicó en AV2 (Sprint 3). Para TB2 se publicó la versión final, que incorpora escenas de la operación en ruta integrada en el Sprint 4 (inicio del tour, sincronización en el checkpoint, alertas, incidentes y cierre del tour) y ajusta la duración al rango de 1 a 3 minutos indicado para este tipo de video.
-
-**Versión final (TB2)**
-
-| Elemento | Información |
-| --- | --- |
-| Nombre del video | upc-pre-202620-1asi0730-16712-nexatech-about-the-product-sprint-4 |
-| Duración | PENDIENTE-DURACION (máximo 3:00 min) |
-| Microsoft Stream | [Ver video](PENDIENTE-URL-STREAM-ABOUT-THE-PRODUCT-SPRINT-4) |
-| YouTube (incrustado en el Landing Page) | [Ver video](PENDIENTE-URL-YOUTUBE-ABOUT-THE-PRODUCT-SPRINT-4) |
-
-![Captura del Video About-the-Product, versión final](../assets/images/chapter-5/about-the-product-sprint4.png)
-
-*Figura 5.4-1. Video About-the-Product de VitalTrek, versión final (TB2).*
-
-**Secuencia de contenido de la versión final**
-
-| Inicio (hh:mm:ss) | Sección | Contenido |
-| --- | --- | --- |
-| 00:00:00 | Problema | Situación de las agencias y turistas cuando un grupo pierde la cobertura durante el recorrido. |
-| PENDIENTE | Propuesta de valor | Presentación de VitalTrek: supervisión por checkpoints, telemetría offline y alertas. |
-| PENDIENTE | Producto | Escenas de interacción con el Landing Page y la Web Application, incluida la operación en ruta. |
-| PENDIENTE | Testimonios | Opinión de un participante de cada segmento obtenida en las entrevistas de validación. |
-| PENDIENTE | Call-To-Action | Invitación a solicitar una demostración o acceder a la aplicación. |
-
-**Primera versión (AV2)**
+La tabla siguiente resume los datos del video publicado.
 
 | Elemento | Información |
 | --- | --- |
 | Nombre del video | upc-pre-202620-1asi0730-16712-nexatech-about-the-product-sprint-3 |
+| Título en YouTube | About The Product Aplicaciones Web 2026 -02 |
 | Duración | 5:00 min |
 | Microsoft Stream | [Ver video](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202312566_upc_edu_pe/IQAjsBrslu3MR7By39Fu-BsFAfiB4yq24hk4wPA72_Q76yM?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=iGJMnP) |
 | YouTube (incrustado en el Landing Page) | [Ver video](https://youtu.be/dLyAscgf9Uw) |
 
-![Captura del Video About-the-Product, primera versión](../assets/images/chapter-5/about-the-product.png)
+![Captura del Video About-the-Product](../assets/images/chapter-5/about-the-product.png)
 
-*Figura 5.4-2. Video About-the-Product de VitalTrek, primera versión (AV2).*
+*Figura 5.4-1. Video About-the-Product de VitalTrek.*
+
+![Video About-the-Product incrustado en el Landing Page](../assets/images/chapter-5/about-the-product-landing.png)
+
+*Figura 5.4-2. Video About-the-Product incrustado en la sección del producto del Landing Page publicado en https://landing-page-mrca1.vercel.app/.*
+
+**Secuencia de contenido**
+
+| Inicio (hh:mm:ss) | Sección | Contenido |
+| --- | --- | --- |
+| 00:00:00 | Problema | Situación de las agencias y turistas cuando un grupo pierde la cobertura durante el recorrido. |
+| 00:01:00 | Propuesta de valor | Presentación de VitalTrek: supervisión por checkpoints, telemetría offline y alertas. |
+| 00:02:30 | Producto | Escenas de interacción con el Landing Page y la Web Application. |
+| 00:03:00 | Testimonios | Opinión de un participante de cada segmento obtenida en las entrevistas de validación. |
+| 00:04:00 | Call-To-Action | Invitación a solicitar una demostración o acceder a la aplicación. |
