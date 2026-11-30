@@ -144,13 +144,6 @@ Las evaluaciones según heurísticas se encuentran en la [sección 5.3.3](Chapte
 
 ### D.2. Video About-the-Product (sección 5.4)
 
-**Versión final (TB2)**
-
-- Microsoft Stream: [upc-pre-202620-1asi0730-16712-nexatech-about-the-product-sprint-4](PENDIENTE-URL-STREAM-ABOUT-THE-PRODUCT-SPRINT-4)
-- YouTube (incrustado en el Landing Page): [ver video](PENDIENTE-URL-YOUTUBE-ABOUT-THE-PRODUCT-SPRINT-4)
-
-**Primera versión (AV2)**
-
 - Microsoft Stream: [upc-pre-202620-1asi0730-16712-nexatech-about-the-product-sprint-3](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202312566_upc_edu_pe/IQAjsBrslu3MR7By39Fu-BsFAfiB4yq24hk4wPA72_Q76yM?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=iGJMnP)
 - YouTube (incrustado en el Landing Page): [ver video](https://youtu.be/dLyAscgf9Uw)
 
