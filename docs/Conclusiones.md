@@ -4,21 +4,28 @@
 
 ### Conclusiones generales
 
-1. Las entrevistas y los artefactos de Needfinding identifican la pérdida de conectividad, la dificultad para conocer el estado de los grupos y la preocupación por emergencias como problemas relevantes para los segmentos analizados. En ambos segmentos, la necesidad de monitoreo y los problemas de conectividad coincidieron en toda la muestra, y la privacidad de los datos apareció como condición de adopción para los turistas. Los resultados describen la muestra entrevistada y no representan por sí solos a todo el mercado.
+1. **Sobre el Problem Statement.** Las entrevistas de descubrimiento confirmaron el vacío planteado en la sección 1.2.2.1: las agencias pierden la visibilidad del grupo al ingresar en zonas sin cobertura y solo se enteran de un problema cuando alguien logra comunicarlo. Al cierre del proyecto, VitalTrek aborda ese vacío de extremo a extremo en los productos desplegados: la agencia configura la ruta con sus checkpoints y ventanas de tiempo, el Field Guide inicia el tour y sincroniza en cada checkpoint la telemetría capturada sin cobertura, el servidor evalúa las lecturas y genera Early Warning Alerts, y la agencia gestiona el incidente, notifica al personal mediante un servicio externo y cierra el tour con su Tour Summary.
 
-2. El diseño de VitalTrek mantiene coherencia entre el problema y la solución propuesta: el wearable registra datos sin conexión, los checkpoints sincronizan la telemetría y la plataforma evalúa los datos recibidos para apoyar la supervisión operativa. Esta coherencia se conservó durante la implementación: la separación en bounded contexts definida en el diseño estratégico y táctico se reflejó en la estructura de carpetas del RESTful Web Services y en las capas `domain`, `application`, `infrastructure` y `presentation` de las Web Applications.
+2. **Sobre los assumptions.** Los assumptions de usuario se sostuvieron en la validación: las agencias valoraron el registro al paso por el checkpoint frente a sus protocolos en papel y hojas de cálculo, y todos los turistas indicaron que preferirían una agencia que use la solución. Dos assumptions se ajustaron: la interfaz debía usar las unidades de planificación de la agencia (horas y días) y no las del modelo técnico (minutos), y el manifiesto debía admitir información de salud, que las agencias recogen antes de cada salida. Ambos ajustes se implementaron en el Sprint 4.
 
-3. Al cierre del Sprint 3 (AV2), el RESTful Web Services se encuentra desplegado en Render con base de datos MySQL en Railway, y su documentación OpenAPI, publicada con Scalar, describe 41 endpoints de los contextos IAM y Expedition Setup. Los bounded contexts IAM, Expedition Setup, Field Tracking, Checkpoint Sync, Safety Monitoring, Incident Response y Tour Closure están implementados en el backend. Las Web Applications consumen el API para los flujos de autenticación y configuración de expediciones; los bounded contexts de Field Tracking, Safety Monitoring y Tour Closure quedan pendientes de integración en el frontend para la entrega final.
+3. **Sobre los Hypothesis Statements.** La validación con usuarios respaldó de forma cualitativa la H1 (configuración de ruta, checkpoints y ventanas de tiempo): los tres participantes del Segmento 1 completaron la configuración y la compararon favorablemente con su práctica actual. Las hipótesis H2 a H5 y H7 (sincronización en checkpoints, motor de reglas, dashboard con alertas, notificación al guía y Tour Summary) quedaron implementadas y verificadas funcionalmente en el Sprint 4, pero no se sometieron a sesiones de validación con usuarios, porque su integración con las Web Applications se completó después de las entrevistas. La H6 se validó parcialmente con los turistas, que descargaron la información del tour para consultarla sin señal; la consulta offline de Route Notes por el Field Guide (US19) no se planificó en ningún Sprint. La H8 (monetización) quedó fuera del MVP, como se definió en la sección 1.2.1.
 
-4. Las entrevistas de validación con tres dueños o responsables de agencias y tres turistas de aventura mostraron que los participantes pudieron completar los flujos principales del Landing Page y de las Web Applications, y que valoran el monitoreo por checkpoints frente a su práctica actual (protocolos en papel y hojas de cálculo). Todos los turistas indicaron que recomendarían o preferirían una agencia que use la solución. La evaluación heurística identificó seis problemas de usabilidad: tres de severidad 3 y tres de severidad 2, ninguno de severidad 4, es decir, ninguno impide completar las tareas evaluadas.
+4. **Sobre los criterios de éxito.** Los criterios de la sección 1.2.2.1 (consultas por tramo, reducción del 40 % en el tiempo de detección de retrasos, 70 % de alertas con acción registrada, 25 % de renovación y 85 % de percepción de seguridad alta) se definieron para un piloto con agencias reales y no pueden medirse en el alcance académico del proyecto. El producto final sí deja la instrumentación necesaria para medirlos: cada alerta y cada incidente registran sus transiciones con autor y fecha, y el Tour Summary consolida checkpoints, alertas e incidentes por expedición.
 
-5. Los problemas detectados tienen un origen común: la interfaz usa unidades y flujos del modelo de dominio técnico (minutos, horas, formularios separados) en lugar del lenguaje operativo de las agencias (horas, días, un solo alta de guía). Esto confirma el valor de validar con usuarios reales aun cuando el producto cumpla sus criterios de aceptación, y orienta las mejoras prioritarias del Product Backlog: unidades de tiempo naturales, información de salud en el manifiesto, identificación de guías y claridad sobre el paso de habilitar una ruta.
+5. **Sobre la arquitectura.** La separación en bounded contexts definida en el Design-Level EventStorming se mantuvo durante la implementación y se amplió con el contexto IAM. Los siete bounded contexts del RESTful Web Services se comunican mediante fachadas de capa anticorrupción y se reflejan en las capas `domain`, `application`, `infrastructure` y `presentation` de las Web Applications, lo que permitió que cada integrante liderara un contexto completo sin bloquear al resto.
 
-6. La validación evaluó solo las tareas disponibles de extremo a extremo en las versiones desplegadas. El seguimiento en tiempo real, las alertas tempranas, la captura offline y sincronización de telemetría, la gestión de incidentes y el cierre del tour no fueron sometidos a evaluación. Por ello, las hipótesis de Lean UX sobre la utilidad del seguimiento en tiempo real y de la supervisión de alertas de seguridad aún no han podido contrastarse con usuarios reales. Los turistas pidieron ver su ubicación y el progreso por tramos, y una agencia pidió exportar el historial de cada grupo; ambas demandas deben considerarse al cerrar esas funcionalidades.
+6. **Sobre el producto final.** Al cierre del Sprint 4 (TB2) se encuentran desplegadas las versiones finales de los tres productos: el Landing Page `v1.2.0` y las Web Applications `v1.2.0` en Vercel, y el RESTful Web Services `v1.1.0` en Render con MySQL en Railway, con 80 endpoints documentados con OpenAPI y publicados en Scalar. La solución integra el servicio externo Resend para las notificaciones de emergencia, aplica autenticación JWT y autorización por rol y agencia, ofrece internacionalización en inglés y español en los tres productos, y cuenta con 281 pruebas automatizadas en el backend y 43 en las Web Applications.
 
-7. La aplicación de GitFlow, Pull Requests revisados, Conventional Commits y Semantic Versioning permitió mantener trazabilidad entre historias de usuario, ramas, commits y versiones publicadas (`v1.0.0` del RESTful Web Services y `v1.1.0` del Landing Page y las Web Applications). Todos los integrantes contribuyeron en los tres sprints y la carga estimada se mantuvo equilibrada: entre 105 y 115 horas por sprint, con diferencias moderadas entre integrantes.
+7. **Sobre el proceso.** La aplicación de GitFlow, Pull Requests revisados, Conventional Commits y Semantic Versioning permitió mantener trazabilidad entre historias de usuario, tasks, ramas, commits y versiones publicadas. Se completaron 4 Sprints con 48 historias y 198 Story Points (30, 28, 57 y 83 Story Points por Sprint). La carga estimada se mantuvo entre 105 y 115 horas en los tres primeros Sprints y creció a 178 horas en el Sprint 4, en el que se integraron cinco bounded contexts de extremo a extremo.
 
-8. Se recomienda, para la entrega final: (a) integrar en el frontend los bounded contexts de Field Tracking, Safety Monitoring, Incident Response y Tour Closure; (b) conectar el flujo de datos de los dispositivos wearable con el API; (c) incorporar al Product Backlog las correcciones de los seis problemas heurísticos, comenzando por los de severidad 3; (d) ampliar la validación con usuarios a las funcionalidades aún no evaluadas; y (e) evaluar un plan de hosting superior al plan Free de Render, cuyo arranque en frío puede afectar la experiencia de uso.
+### Recomendaciones y roadmap
+
+1. **Validación de la operación en ruta.** Realizar una nueva ronda de entrevistas de validación, con tres a cinco participantes por segmento, sobre el inicio del tour, la sincronización en checkpoints, la atención de alertas, la gestión de incidentes y el cierre del tour, que no se evaluaron con usuarios.
+2. **Piloto con agencias.** Ejecutar un piloto con agencias de Cusco y Áncash para medir los criterios de éxito del Problem Statement con datos reales de operación.
+3. **Integración con hardware.** Reemplazar el envío de lotes desde las Web Applications por la captura real de wearables y la sincronización mediante checkpoints Bluetooth, manteniendo el contrato idempotente del API de lotes.
+4. **Demandas de los usuarios aún pendientes.** Exportar el historial de cada grupo para aseguradoras y mayoristas, mostrar al turista su ubicación y el avance por tramos, implementar la consulta offline de Route Notes (US19) y permitir que el guía registre el contacto de emergencia de un participante.
+5. **Infraestructura.** Migrar el RESTful Web Services a un plan de hosting sin arranque en frío y verificar un dominio propio en Resend para ampliar la lista de destinatarios de las notificaciones.
+6. **Modelo de negocio.** Validar el módulo de suscripción con una pasarela de pagos (H8) después de comprobar el valor operativo del MVP en el piloto.
 
 ### Conclusiones del Sprint 1
 
@@ -57,3 +64,45 @@
 5. El despliegue con Docker en Render, MySQL administrado en Railway y Vercel para el frontend, con migraciones y datos de demostración aplicados al iniciar, permitió publicar tres productos versionados con GitFlow y Semantic Versioning. La integración del frontend se limitó a IAM y Expedition Setup; el seguimiento en campo, la sincronización de checkpoints, las alertas, los incidentes y el cierre del tour se muestran como funcionalidades de un próximo sprint.
 
 6. Las entrevistas de validación, realizadas sobre las versiones desplegadas, aportaron los primeros hallazgos con usuarios reales. Validaron el flujo de configuración de expediciones y el registro de la preparación del turista, y revelaron mejoras de usabilidad sobre funcionalidades ya entregadas en los sprints anteriores, que se incorporan al Product Backlog para la entrega final.
+
+### Conclusiones del Sprint 4
+
+1. El Sprint 4 cumplió su objetivo: se completó la operación en ruta de VitalTrek y se integró de extremo a extremo con las Web Applications. Se completaron las 17 historias comprometidas (US17, US18, US20 a US32, TS08 y TS10), equivalentes a 83 Story Points, descompuestas en 31 tasks y 178 horas.
+
+2. Cada integrante implementó su bounded context tanto en el RESTful Web Services como en las Web Applications, con una feature branch y un Pull Request por contexto. Esto atendió la acción de mejora de la retrospectiva del Sprint 3, en la que la integración con el frontend había quedado pendiente.
+
+3. La operación sin cobertura se resolvió con contratos idempotentes: la telemetría, los lotes de sincronización y las acciones de evacuación incluyen identificadores de cliente, de modo que un reenvío desde una zona sin señal no duplica registros. La evaluación de riesgo se trasladó al servidor, que evalúa cada lote sincronizado y revisa periódicamente las sesiones activas, y cada alerta conserva su regla y su evidencia.
+
+4. La integración del servicio externo Resend cumple el requisito de acceso a un servicio de terceros. Las credenciales se gestionan solo mediante variables de entorno en Render y los envíos se limitan a una lista de destinatarios autorizados del personal de la agencia.
+
+5. Las seis observaciones de la evaluación heurística de la sección 5.3.3 se corrigieron en este Sprint, lo que cerró el ciclo entre la validación con usuarios y la implementación. Las pruebas automatizadas crecieron de 63 a 281 en el backend y de 12 a 43 en las Web Applications.
+
+6. Como oportunidad de mejora, la integración de los bounded contexts se concentró entre el 25 y el 29 de noviembre, y las funcionalidades de operación en ruta no pudieron validarse con usuarios antes del cierre del proyecto.
+
+## Video About-the-Team
+
+El Video About-the-Team resume el proceso de trabajo de NexaTech durante los cuatro Sprints del proyecto VitalTrek. Incluye escenas de las sesiones de trabajo del equipo (Sprint Planning, sesiones de EventStorming, entrevistas y revisiones de Pull Requests), acompañadas de una narración en voz en off que explica cómo se organizó el trabajo con Scrum, GitFlow y la distribución de un bounded context por integrante. En la segunda parte, cada integrante presenta ante cámara su testimonio sobre las actividades realizadas, el logro del ABET – EAC – Student Outcome 5 y las competencias desarrolladas en el curso. El video se incrusta en el Landing Page.
+
+| Elemento | Información |
+| --- | --- |
+| Nombre del video | upc-pre-202620-1asi0730-16712-nexatech-about-the-team-sprint-4 |
+| Duración | PENDIENTE-DURACION |
+| Microsoft Stream | [Ver video](PENDIENTE-URL-STREAM-ABOUT-THE-TEAM) |
+| YouTube (incrustado en el Landing Page) | [Ver video](PENDIENTE-URL-YOUTUBE-ABOUT-THE-TEAM) |
+
+![Captura del Video About-the-Team](../assets/images/conclusions/about-the-team.png)
+
+*Figura C-1. Video About-the-Team de NexaTech.*
+
+**Secuencia de contenido**
+
+| Inicio (hh:mm:ss) | Sección | Contenido |
+| --- | --- | --- |
+| 00:00:00 | Presentación | Presentación de NexaTech y del producto VitalTrek. |
+| PENDIENTE | Proceso de trabajo | Retrospectiva del equipo con escenas de las sesiones de trabajo de los cuatro Sprints y narración en voz en off. |
+| PENDIENTE | Testimonio — Cayanchi Avila, Milenko Rubén | Actividades realizadas, logro del Student Outcome y competencias desarrolladas. |
+| PENDIENTE | Testimonio — Herrera Enriquez, Diego Fernando | Actividades realizadas, logro del Student Outcome y competencias desarrolladas. |
+| PENDIENTE | Testimonio — León Naupari, Jorge Mateo | Actividades realizadas, logro del Student Outcome y competencias desarrolladas. |
+| PENDIENTE | Testimonio — Mendoza Blanco, Ariel Roberto | Actividades realizadas, logro del Student Outcome y competencias desarrolladas. |
+| PENDIENTE | Testimonio — Rodriguez Rojas, Miler Alexander | Actividades realizadas, logro del Student Outcome y competencias desarrolladas. |
+| PENDIENTE | Cierre | Logros alcanzados por el equipo y agradecimientos. |

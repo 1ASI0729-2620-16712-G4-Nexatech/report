@@ -42,7 +42,7 @@
   </table>
 </div>
 
-<p align="center"><strong>Mes y Año:</strong> Octubre 2026</p>
+<p align="center"><strong>Mes y Año:</strong> Noviembre 2026</p>
 
 ## Registro de Versiones del Informe
 
@@ -119,6 +119,7 @@
   - [4.8 Database Design](docs/Chapter4.md#48-database-design)
     - [4.8.1 Database Diagrams](docs/Chapter4.md#481-database-diagrams)
     - [4.8.2 Relaciones principales y cardinalidades](docs/Chapter4.md#482-relaciones-principales-y-cardinalidades)
+    - [4.8.3 Esquema implementado en el RESTful Web Services (versión final)](docs/Chapter4.md#483-esquema-implementado-en-el-restful-web-services-versión-final)
 - [Capítulo V: Product Implementation, Validation & Deployment](docs/Chapter5.md)
   - [5.1 Software Configuration Management](docs/Chapter5.md#51-software-configuration-management)
     - [5.1.1 Software Development Environment Configuration](docs/Chapter5.md#511-software-development-environment-configuration)
@@ -168,6 +169,11 @@
     - [5.3.3 Evaluaciones según heurísticas](docs/Chapter5.md#533-evaluaciones-según-heurísticas)
   - [5.4 Video About-the-Product](docs/Chapter5.md#54-video-about-the-product)
 - [Conclusiones](docs/Conclusiones.md)
+  - [Conclusiones y recomendaciones](docs/Conclusiones.md#conclusiones-y-recomendaciones)
+    - [Conclusiones generales](docs/Conclusiones.md#conclusiones-generales)
+    - [Recomendaciones y roadmap](docs/Conclusiones.md#recomendaciones-y-roadmap)
+    - [Conclusiones por Sprint](docs/Conclusiones.md#conclusiones-del-sprint-1)
+  - [Video About-the-Team](docs/Conclusiones.md#video-about-the-team)
 - [Bibliografía](docs/Bibliografia.md)
 - [Anexos](docs/Anexos.md)
   - [Anexo A. Videos de entrevistas de descubrimiento](docs/Anexos.md#anexo-a-videos-de-entrevistas-de-descubrimiento)
