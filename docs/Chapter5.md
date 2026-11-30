@@ -827,16 +827,16 @@ Al 2026-10-05, el historial mostraba `develop` actualizado hasta el commit `2c66
 
 ### 5.2.3. Sprint 3
 
-El Sprint 3 tiene como objetivo implementar y desplegar la primera versión del RESTful Web Services de VitalTrek e integrarlo con las Web Applications. El alcance comprende las Technical Stories TS06, TS07 y TS09 y las User Stories US07 a US16, que habilitan la infraestructura de persistencia, la documentación OpenAPI, la seguridad con JWT y los endpoints de Expedition Setup. La estimación total del Sprint es de 57 Story Points.
+El Sprint 3 tiene como objetivo implementar y desplegar la primera versión del RESTful Web Services de VitalTrek e integrarlo con las Web Applications. El alcance comprende las Technical Stories TS06 y TS07 y las User Stories US07 a US16, que habilitan la infraestructura de persistencia, la documentación OpenAPI y los endpoints de Expedition Setup. La estimación total del Sprint es de 49 Story Points.
 
 | Campo | Valor |
 | --- | --- |
-| Sprint Goal | Implementar y desplegar la primera versión del RESTful Web Services con autenticación JWT, persistencia en MySQL y los endpoints de Expedition Setup, e integrarla con las Web Applications ya desplegadas. |
-| Historias incluidas | TS06, TS07, TS09, US07, US08, US09, US10, US11, US12, US13, US14, US15 y US16 |
-| Total de historias | 13 (3 Technical Stories y 10 User Stories) |
-| Sprint Velocity / Total de Story Points | 57 Story Points |
-| Contextos de dominio | `iam` y `expedition-setup`, integrados con las Web Applications; `field-tracking`, `checkpoint-sync`, `safety-monitoring`, `incident-response` y `tour-closure`, implementados además en el backend. |
-| Resultado | RESTful Web Services desplegado en Render con MySQL en Railway; Web Applications `v1.1.0` consumiendo el API en autenticación y configuración de expediciones. |
+| Sprint Goal | Implementar y desplegar la primera versión del RESTful Web Services con persistencia en MySQL y los endpoints de Expedition Setup, e integrarla con las Web Applications ya desplegadas. |
+| Historias incluidas | TS06, TS07, US07, US08, US09, US10, US11, US12, US13, US14, US15 y US16 |
+| Total de historias | 12 (2 Technical Stories y 10 User Stories) |
+| Sprint Velocity / Total de Story Points | 49 Story Points |
+| Contextos de dominio | `expedition-setup`, integrado con las Web Applications; `field-tracking`, `checkpoint-sync`, `safety-monitoring`, `incident-response` y `tour-closure`, implementados además en el backend. |
+| Resultado | RESTful Web Services desplegado en Render con MySQL en Railway; Web Applications `v1.1.0` consumiendo el API en la configuración de expediciones. |
 
 #### 5.2.3.1. Sprint Planning 3
 
@@ -845,24 +845,24 @@ La reunión de planificación permitió definir el objetivo, alcance, responsabi
 | **Sprint #** | **Sprint 3** |
 | --- | --- |
 | **Sprint Planning Background** |  |
-| Date | <!-- COMPLETAR --> |
-| Time | <!-- COMPLETAR --> |
+| Date | 2026-10-25 |
+| Time | 08:00 PM |
 | Location | Reunión virtual en Discord |
-| Prepared By | <!-- COMPLETAR: Apellidos, Nombres --> |
+| Prepared By | Herrera Enriquez, Diego Fernando |
 | Attendees (to planning meeting) | Cayanchi Avila, Milenko Rubén / Herrera Enriquez, Diego Fernando / León Naupari, Jorge Mateo / Mendoza Blanco, Ariel Roberto / Rodriguez Rojas, Miler Alexander |
 | Sprint 2 Review Summary | • Se presentó la primera versión de las Web Applications frontend de VitalTrek, desarrolladas con Vue 3, PrimeVue, Pinia, Vue Router y vue-i18n, desplegadas en Vercel e integradas con una Fake API.<br>• Se completaron las 7 User Stories comprometidas (US07, US08, US09, US11, US13, US12 y US20), equivalentes a 28 Story Points, correspondientes a los bounded contexts `expedition-setup` y `field-tracking`.<br>• La retroalimentación de TB1 señaló como oportunidades de mejora la aplicación parcial de Responsive Web Design en el Landing Page y la ausencia de algunas de sus secciones, la necesidad de evidenciar la participación de todos los integrantes en la implementación, la evidencia de mejora continua entre entregas y la calidad de la comunicación escrita del informe.<br>• En respuesta, el equipo corrigió el informe (versión 1.9 del Registro de Versiones) e incorporó al Sprint 3 las mejoras pendientes del Landing Page. |
-| Sprint 2 Retrospective Summary | <!-- COMPLETAR --> |
+| Sprint 2 Retrospective Summary | • **Aciertos:** se completaron las 7 User Stories comprometidas (28 Story Points) y la organización del frontend en capas y bounded contexts permitió repartir el trabajo por funcionalidad.<br>• **Oportunidad de mejora:** la mayor parte de los Pull Requests de las Web Applications se abrieron e integraron entre el 4 y el 5 de octubre, lo que concentró la integración al final del Sprint y dificultó evidenciar el aporte individual de cada integrante, observación que también se recibió en TB1.<br>• **Oportunidad de mejora:** un Pull Request (#8) se cerró sin integrar y algunos cambios quedaron en ramas sin fusionar.<br>• **Acciones para el Sprint 3:** que cada integrante publique sus cambios desde su propia cuenta y feature branch, con un Pull Request por bounded context; iniciar el RESTful Web Services al comienzo del Sprint y desplegarlo antes de la entrega. |
 | **Sprint Goal & User Stories** |  |
-| Sprint 3 Goal | **Our focus is on** implementing and deploying the first version of VitalTrek's RESTful Web Services, covering authentication with JWT, the Expedition Setup bounded context and MySQL persistence via Entity Framework Core, integrated with the already-deployed Web Applications.<br>**We believe it delivers** a functional, documented and publicly accessible backend that enables agencies to configure routes, checkpoints, time windows, expedition groups and manifests through a real API **to** Operations Administrators, Field Guides and Adventure Tourists using the platform.<br>**This will be confirmed when** the Web Services are deployed on a public URL in Render, the OpenAPI documentation is accessible at `/scalar`, and the Web Applications consume the real API for authentication and expedition setup flows without errors. |
-| Sprint 3 Velocity | 57 Story Points |
-| Sum of Story Points | 57 Story Points (TS06, TS07, TS09, US07, US08, US09, US10, US11, US12, US13, US14, US15, US16) |
+| Sprint 3 Goal | **Our focus is on** implementing and deploying the first version of VitalTrek's RESTful Web Services, covering the Expedition Setup bounded context and MySQL persistence via Entity Framework Core, integrated with the already-deployed Web Applications.<br>**We believe it delivers** a functional, documented and publicly accessible backend that enables agencies to configure routes, checkpoints, time windows, expedition groups and manifests through a real API **to** Operations Administrators, Field Guides and Adventure Tourists using the platform.<br>**This will be confirmed when** the Web Services are deployed on a public URL in Render, the OpenAPI documentation is accessible at `/scalar`, and the Web Applications consume the real API for the expedition setup flows without errors. |
+| Sprint 3 Velocity | 49 Story Points |
+| Sum of Story Points | 49 Story Points (TS06, TS07, US07, US08, US09, US10, US11, US12, US13, US14, US15, US16) |
 
 
 #### 5.2.3.2. Aspect Leaders and Collaborators
 
 La siguiente matriz organiza el liderazgo y la colaboración del equipo durante el Sprint 3, en correspondencia con las tareas registradas en el Sprint Backlog.
 
-| Integrante | Usuario de GitHub | IAM y seguridad | Expedition Setup API | Persistencia y OpenAPI | Integración de Web Applications | Landing Page y despliegue |
+| Integrante | Usuario de GitHub | Infraestructura compartida | Expedition Setup API | Persistencia y OpenAPI | Integración de Web Applications | Landing Page y despliegue |
 | --- | --- | --- | --- | --- | --- | --- |
 | Cayanchi Avila, Milenko Rubén | `MaxghZZ` | L | C | C | C | C |
 | León Naupari, Jorge Mateo | `mateool10` | C | L | C | C | C |
@@ -889,48 +889,45 @@ El Sprint Backlog 3 se enfoca en la primera versión del RESTful Web Services de
 | Sprint 3 | TS07 | Persistencia y migraciones | T-42 | Infraestructura compartida y contexto de datos | Configurar el Shared kernel, el DbContext con MySQL, la convención snake_case y el acortamiento de nombres largos de claves e índices. | 6 | Cayanchi Avila, Milenko Rubén | Done |
 | Sprint 3 | TS06 | Contratos del RESTful API | T-43 | OpenAPI, Scalar y localización | Configurar la generación de OpenAPI, la documentación con Scalar, las rutas kebab-case y los mensajes localizados en inglés y español. | 5 | Rodriguez Rojas, Miler Alexander | Done |
 | Sprint 3 | TS07 | Persistencia y migraciones | T-44 | Migraciones y datos de demostración | Generar las migraciones de cada bounded context y cargar los datos de demostración de agencias, usuarios, rutas y grupos. | 5 | León Naupari, Jorge Mateo | Done |
-| Sprint 3 | TS09 | Seguridad, autenticación y privacidad | T-45 | Registro de agencias e inicio de sesión con JWT | Implementar sign-up y sign-in con contraseñas cifradas mediante BCrypt y emisión de tokens JWT firmados con HS256. | 8 | Cayanchi Avila, Milenko Rubén | Done |
-| Sprint 3 | TS09 | Seguridad, autenticación y privacidad | T-46 | Autorización por roles y gestión de usuarios | Implementar el middleware de autorización por rol y agencia, y los endpoints de consulta y creación de usuarios. | 6 | Mendoza Blanco, Ariel Roberto | Done |
-| Sprint 3 | TS09 | Seguridad, autenticación y privacidad | T-47 | Sesión JWT en las Web Applications | Consumir el inicio de sesión del API, guardar el token con su expiración y enviarlo mediante un interceptor HTTP. | 6 | Herrera Enriquez, Diego Fernando | Done |
-| Sprint 3 | US07 | Configuración de rutas | T-48 | Agregado Route y endpoints de rutas | Implementar el agregado Route y los endpoints de consulta, registro en `draft` y cambio de estado de rutas. | 6 | León Naupari, Jorge Mateo | Done |
-| Sprint 3 | US08 | Definición de checkpoints | T-49 | Endpoints de checkpoints | Implementar el registro y la consulta de checkpoints con validación de orden, coordenadas e identificador Bluetooth únicos. | 5 | Mendoza Blanco, Ariel Roberto | Done |
-| Sprint 3 | US09 | Ventanas de tiempo esperadas | T-50 | Endpoints de ventanas de tiempo | Implementar el registro y la consulta de ventanas esperadas por tramo con límites mínimo y máximo válidos. | 5 | Rodriguez Rojas, Miler Alexander | Done |
-| Sprint 3 | US10 | Protocolo de seguridad | T-51 | Protocolos de seguridad y notas de ruta | Implementar los endpoints de protocolos de seguridad y notas de ruta, e integrarlos en la preparación del grupo. | 5 | Herrera Enriquez, Diego Fernando | Done |
-| Sprint 3 | US11 | Creación del grupo de expedición | T-52 | Endpoints de grupos de expedición | Implementar la creación de grupos para rutas habilitadas con fecha de salida no pasada y capacidad máxima. | 5 | Rodriguez Rojas, Miler Alexander | Done |
-| Sprint 3 | US13 | Asignación del guía | T-53 | Guías de campo y asignación con control de fechas | Implementar el registro de guías y la asignación al grupo con confirmación explícita ante cruces de fecha. | 5 | León Naupari, Jorge Mateo | Done |
-| Sprint 3 | US12 | Registro del manifiesto | T-54 | Endpoints del manifiesto de turistas | Implementar el registro de participantes con validación de documento único, cruce de fechas y capacidad del grupo. | 5 | Mendoza Blanco, Ariel Roberto | Done |
-| Sprint 3 | US15 | Asignación del wearable | T-55 | Inventario y asignación de wearables | Implementar el inventario de wearables y su asignación a la preparación de cada participante. | 6 | Cayanchi Avila, Milenko Rubén | Done |
-| Sprint 3 | US14 | Registro de contacto de emergencia | T-56 | Endpoint de contacto de emergencia | Implementar el registro del contacto de emergencia por el propio Adventure Tourist. | 4 | Herrera Enriquez, Diego Fernando | Done |
-| Sprint 3 | US16 | Activación del wearable | T-57 | Consentimiento y activación del wearable | Implementar el otorgamiento y la revocación del consentimiento de monitoreo, que activa o desactiva el wearable asignado. | 4 | Rodriguez Rojas, Miler Alexander | Done |
-| Sprint 3 | US07 | Configuración de rutas | T-58 | Integración de Expedition Setup en las Web Applications | Adaptar los stores de rutas, checkpoints, ventanas, grupos, guías y manifiesto a los endpoints del API. | 6 | León Naupari, Jorge Mateo | Done |
-| Sprint 3 | US15 | Asignación del wearable | T-59 | Integración de la preparación del participante | Adaptar la asignación de wearables, el contacto de emergencia y el consentimiento a los endpoints del API. | 5 | Mendoza Blanco, Ariel Roberto | Done |
-| Sprint 3 | TS06 | Contratos del RESTful API | T-60 | Despliegue del API en Render y Railway | Configurar la base de datos MySQL en Railway, el Web Service con Docker en Render y sus variables de entorno. | 6 | Cayanchi Avila, Milenko Rubén | Done |
-| Sprint 3 | TS06 | Contratos del RESTful API | T-61 | Despliegue de las Web Applications y del Landing Page | Publicar las versiones `v1.1.0` en Vercel y configurar la URL del API desplegado. | 4 | Herrera Enriquez, Diego Fernando | Done |
-| Sprint 3 | — | Mejoras del Landing Page (feedback TB1) | T-62 | Responsive y contenido del hero | Corregir la grilla de características en móvil y el texto duplicado del hero. | 4 | Herrera Enriquez, Diego Fernando | Done |
-| Sprint 3 | — | Mejoras del Landing Page (feedback TB1) | T-63 | Enlaces a la app y redes sociales | Centralizar la URL de las Web Applications en los CTA y agregar redes sociales y ubicación. | 4 | Rodriguez Rojas, Miler Alexander | Done |
+| Sprint 3 | US07 | Configuración de rutas | T-45 | Agregado Route y endpoints de rutas | Implementar el agregado Route y los endpoints de consulta, registro en `draft` y cambio de estado de rutas. | 6 | León Naupari, Jorge Mateo | Done |
+| Sprint 3 | US08 | Definición de checkpoints | T-46 | Endpoints de checkpoints | Implementar el registro y la consulta de checkpoints con validación de orden, coordenadas e identificador Bluetooth únicos. | 5 | Mendoza Blanco, Ariel Roberto | Done |
+| Sprint 3 | US09 | Ventanas de tiempo esperadas | T-47 | Endpoints de ventanas de tiempo | Implementar el registro y la consulta de ventanas esperadas por tramo con límites mínimo y máximo válidos. | 5 | Rodriguez Rojas, Miler Alexander | Done |
+| Sprint 3 | US10 | Protocolo de seguridad | T-48 | Protocolos de seguridad y notas de ruta | Implementar los endpoints de protocolos de seguridad y notas de ruta, e integrarlos en la preparación del grupo. | 5 | Herrera Enriquez, Diego Fernando | Done |
+| Sprint 3 | US11 | Creación del grupo de expedición | T-49 | Endpoints de grupos de expedición | Implementar la creación de grupos para rutas habilitadas con fecha de salida no pasada y capacidad máxima. | 5 | Rodriguez Rojas, Miler Alexander | Done |
+| Sprint 3 | US13 | Asignación del guía | T-50 | Guías de campo y asignación con control de fechas | Implementar el registro de guías y la asignación al grupo con confirmación explícita ante cruces de fecha. | 5 | León Naupari, Jorge Mateo | Done |
+| Sprint 3 | US12 | Registro del manifiesto | T-51 | Endpoints del manifiesto de turistas | Implementar el registro de participantes con validación de documento único, cruce de fechas y capacidad del grupo. | 5 | Mendoza Blanco, Ariel Roberto | Done |
+| Sprint 3 | US15 | Asignación del wearable | T-52 | Inventario y asignación de wearables | Implementar el inventario de wearables y su asignación a la preparación de cada participante. | 6 | Cayanchi Avila, Milenko Rubén | Done |
+| Sprint 3 | US14 | Registro de contacto de emergencia | T-53 | Endpoint de contacto de emergencia | Implementar el registro del contacto de emergencia por el propio Adventure Tourist. | 4 | Herrera Enriquez, Diego Fernando | Done |
+| Sprint 3 | US16 | Activación del wearable | T-54 | Consentimiento y activación del wearable | Implementar el otorgamiento y la revocación del consentimiento de monitoreo, que activa o desactiva el wearable asignado. | 4 | Rodriguez Rojas, Miler Alexander | Done |
+| Sprint 3 | US07 | Configuración de rutas | T-55 | Integración de Expedition Setup en las Web Applications | Adaptar los stores de rutas, checkpoints, ventanas, grupos, guías y manifiesto a los endpoints del API. | 6 | León Naupari, Jorge Mateo | Done |
+| Sprint 3 | US15 | Asignación del wearable | T-56 | Integración de la preparación del participante | Adaptar la asignación de wearables, el contacto de emergencia y el consentimiento a los endpoints del API. | 5 | Mendoza Blanco, Ariel Roberto | Done |
+| Sprint 3 | TS06 | Contratos del RESTful API | T-57 | Despliegue del API en Render y Railway | Configurar la base de datos MySQL en Railway, el Web Service con Docker en Render y sus variables de entorno. | 6 | Cayanchi Avila, Milenko Rubén | Done |
+| Sprint 3 | TS06 | Contratos del RESTful API | T-58 | Despliegue de las Web Applications y del Landing Page | Publicar las versiones `v1.1.0` en Vercel y configurar la URL del API desplegado. | 4 | Herrera Enriquez, Diego Fernando | Done |
+| Sprint 3 | — | Mejoras del Landing Page (feedback TB1) | T-59 | Responsive y contenido del hero | Corregir la grilla de características en móvil y el texto duplicado del hero. | 4 | Herrera Enriquez, Diego Fernando | Done |
+| Sprint 3 | — | Mejoras del Landing Page (feedback TB1) | T-60 | Enlaces a la app y redes sociales | Centralizar la URL de las Web Applications en los CTA y agregar redes sociales y ubicación. | 4 | Rodriguez Rojas, Miler Alexander | Done |
 
 
 **Resumen del Sprint Backlog 3**
 
 | Concepto | Valor |
 | --- | ---: |
-| User Stories y Technical Stories asignadas | 13 |
-| Work-items resultantes de la descomposición | 22 |
+| User Stories y Technical Stories asignadas | 12 |
+| Work-items resultantes de la descomposición | 19 |
 | Estimación mínima de una task | 4 horas |
 | Estimación máxima de una task | 8 horas |
-| Total de horas estimadas | 115 |
-| Sum of Story Points | 57 |
+| Total de horas estimadas | 95 |
+| Sum of Story Points | 49 |
 
 **Distribución de la carga por integrante**
 
 | Integrante | Tasks | Horas |
 | --- | ---: | ---: |
-| Cayanchi Avila, Milenko Rubén | 4 | 26 |
+| Cayanchi Avila, Milenko Rubén | 3 | 18 |
 | León Naupari, Jorge Mateo | 4 | 22 |
-| Mendoza Blanco, Ariel Roberto | 4 | 21 |
+| Mendoza Blanco, Ariel Roberto | 3 | 15 |
 | Rodriguez Rojas, Miler Alexander | 5 | 23 |
-| Herrera Enriquez, Diego Fernando | 5 | 23 |
-| **Total** | **22** | **115** |
+| Herrera Enriquez, Diego Fernando | 4 | 17 |
+| **Total** | **19** | **95** |
 
 Las dos tasks de mejora del Landing Page responden a la retroalimentación de TB1 y no suman Story Points.
 
@@ -943,7 +940,6 @@ En el Sprint 3 se implementó la primera versión del RESTful Web Services de Vi
 | 1ASI0729-2620-16712-G4-Nexatech/vitaltrek-backend | `main` | `ee3c556` | chore: initial scaffold | — | 2026-10-28 |
 | 1ASI0729-2620-16712-G4-Nexatech/vitaltrek-backend | `main` | `9345935` | fix: remove corrupted VitalRek.Apí folder | — | 2026-10-28 |
 | 1ASI0729-2620-16712-G4-Nexatech/vitaltrek-backend | `feature/shared-infrastructure` | `def4ee0` | chore: rename solution to VitalTrek and add shared infrastructure | Add Shared kernel (Result, repositories, unit of work, DbContext, kebab-case routes), i18n resources, MySQL configuration, CORS, Scalar and Dockerfile. | 2026-10-28 |
-| 1ASI0729-2620-16712-G4-Nexatech/vitaltrek-backend | `feature/iam-bounded-context` | `3a5c3f6` | feat(iam): add IAM bounded context with JWT authentication | Add agencies and users, sign-up and sign-in, role-based authorization middleware, users endpoints, localized OpenAPI metadata, demo data seeding and initial migration. | 2026-10-29 |
 | 1ASI0729-2620-16712-G4-Nexatech/vitaltrek-backend | `feature/iam-bounded-context` | `cd32c5f` | feat(iam): add initial database migration | — | 2026-10-29 |
 | 1ASI0729-2620-16712-G4-Nexatech/vitaltrek-backend | `feature/expedition-setup-routes` | `4514175` | feat(expedition-setup): add routes, checkpoints, expected time windows, route notes and safety protocols | — | 2026-10-29 |
 | 1ASI0729-2620-16712-G4-Nexatech/vitaltrek-backend | `feature/expedition-setup-routes` | `d62e131` | fix(expedition-setup): shorten segment index name and add database migration | — | 2026-10-29 |
@@ -967,7 +963,6 @@ Los cambios del RESTful Web Services y de la integración del frontend se incorp
 | Repositorio | PR | Contenido | Autor | Rama | Fecha de integración | Estado |
 | --- | --- | --- | --- | --- | --- | --- |
 | [vitaltrek-backend](https://github.com/1ASI0729-2620-16712-G4-Nexatech/vitaltrek-backend) | [#1](https://github.com/1ASI0729-2620-16712-G4-Nexatech/vitaltrek-backend/pull/1) | Infraestructura compartida (Shared kernel, DbContext, OpenAPI y Scalar) | `MaxghZZ` | `feature/shared-infrastructure → develop` | 2026-10-29 | Integrado |
-| [vitaltrek-backend](https://github.com/1ASI0729-2620-16712-G4-Nexatech/vitaltrek-backend) | [#2](https://github.com/1ASI0729-2620-16712-G4-Nexatech/vitaltrek-backend/pull/2) | Bounded context IAM con autenticación JWT | `MaxghZZ` | `feature/iam-bounded-context → develop` | 2026-10-29 | Integrado |
 | [vitaltrek-backend](https://github.com/1ASI0729-2620-16712-G4-Nexatech/vitaltrek-backend) | [#3](https://github.com/1ASI0729-2620-16712-G4-Nexatech/vitaltrek-backend/pull/3) | Migración inicial de IAM | `MaxghZZ` | `feature/iam-bounded-context → develop` | 2026-10-29 | Integrado |
 | [vitaltrek-backend](https://github.com/1ASI0729-2620-16712-G4-Nexatech/vitaltrek-backend) | [#4](https://github.com/1ASI0729-2620-16712-G4-Nexatech/vitaltrek-backend/pull/4) | Rutas, checkpoints, ventanas de tiempo, notas de ruta y protocolos de seguridad | `MaxghZZ` | `feature/expedition-setup-routes → develop` | 2026-10-29 | Integrado |
 | [vitaltrek-backend](https://github.com/1ASI0729-2620-16712-G4-Nexatech/vitaltrek-backend) | [#5](https://github.com/1ASI0729-2620-16712-G4-Nexatech/vitaltrek-backend/pull/5) | Grupos de expedición, guías, manifiesto, wearables y preparación del participante | `MaxghZZ` | `feature/expedition-setup-groups → develop` | 2026-10-29 | Integrado |
@@ -1010,13 +1005,12 @@ Las siguientes capturas de GitHub respaldan la evidencia de desarrollo del Sprin
 
 #### 5.2.3.5. Execution Evidence for Sprint Review
 
-Al cierre del Sprint 3, las Web Applications de VitalTrek consumen el RESTful Web Services desplegado en Render para la autenticación y la gestión de cuentas (IAM) y para la configuración de expediciones (Expedition Setup). El inicio de sesión obtiene un token JWT que se envía en cada solicitud, y el API restringe cada operación según el rol y la agencia del usuario. Los bounded contexts de Field Tracking, Checkpoint Sync, Safety Monitoring, Incident Response y Tour Closure ya están implementados en el backend (PR #10 a #16 de `vitaltrek-backend`); su integración en las Web Applications se realizará en un próximo sprint, por lo que el frontend los muestra como disponibles próximamente. A continuación se presentan capturas del recorrido realizado con las cuentas de demostración de Operations Administrator, Field Guide y Adventure Tourist.
+Al cierre del Sprint 3, las Web Applications de VitalTrek consumen el RESTful Web Services desplegado en Render para la configuración de expediciones (Expedition Setup). Los bounded contexts de Field Tracking, Checkpoint Sync, Safety Monitoring, Incident Response y Tour Closure ya están implementados en el backend (PR #10 a #16 de `vitaltrek-backend`); su integración en las Web Applications se realizará en un próximo sprint, por lo que el frontend los muestra como disponibles próximamente. A continuación se presentan capturas del recorrido realizado con las cuentas de demostración de Operations Administrator, Field Guide y Adventure Tourist.
 
 La validación funcional del Sprint 3 cubre los escenarios principales de las historias integradas entre las Web Applications y el RESTful Web Services. Las capturas posteriores documentan su ejecución con las cuentas de demostración.
 
 | Historia | Escenario de validación | Resultado esperado |
 | --- | --- | --- |
-| TS09 | Iniciar sesión con credenciales válidas e inválidas; consultar un endpoint sin token y con un rol no autorizado. | El inicio de sesión devuelve un token JWT; las credenciales inválidas responden `401`, la ausencia de token `401` y el rol no autorizado `403`. |
 | US07 | Registrar una ruta válida y consultar el listado de la agencia. | La ruta se crea en estado `draft` y aparece en el listado con los datos del API. |
 | US08 | Registrar un checkpoint con orden e identificador Bluetooth únicos; repetir alguno de ellos; habilitar la ruta. | El checkpoint se asocia a la ruta; el duplicado responde `409`; la ruta con checkpoints puede habilitarse. |
 | US09 | Registrar la ventana de tiempo de un tramo con límites válidos. | La ventana se guarda con su mínimo y máximo en minutos. |
@@ -1076,7 +1070,7 @@ La validación funcional del Sprint 3 cubre los escenarios principales de las hi
 
 #### 5.2.3.6. Services Documentation Evidence for Sprint Review
 
-En el Sprint 3 se documentaron con OpenAPI Specification los 41 endpoints implementados en el RESTful Web Services. La especificación se genera a partir del proyecto ASP.NET Core con `Microsoft.AspNetCore.OpenApi` y se publica mediante **Scalar**, que permite explorar y ejecutar cada operación desde el navegador. Para cada endpoint se describen el verbo HTTP, la ruta, los parámetros, el cuerpo de la solicitud y los posibles responses; las descripciones de las operaciones se muestran en español mediante recursos localizados. Todos los endpoints, excepto los de autenticación, requieren el header `Authorization: Bearer <token>` con el token obtenido en el inicio de sesión, y cada operación se limita a los datos de la agencia del usuario autenticado.
+En el Sprint 3 se documentaron con OpenAPI Specification los 36 endpoints de Expedition Setup implementados en el RESTful Web Services. La especificación se genera a partir del proyecto ASP.NET Core con `Microsoft.AspNetCore.OpenApi` y se publica mediante **Scalar**, que permite explorar y ejecutar cada operación desde el navegador. Para cada endpoint se describen el verbo HTTP, la ruta, los parámetros, el cuerpo de la solicitud y los posibles responses; las descripciones de las operaciones se muestran en español mediante recursos localizados. Todos los endpoints, excepto los de autenticación, requieren el header `Authorization: Bearer <token>` con el token obtenido en el inicio de sesión, y cada operación se limita a los datos de la agencia del usuario autenticado.
 
 **Repositorio:** [vitaltrek-backend](https://github.com/1ASI0729-2620-16712-G4-Nexatech/vitaltrek-backend)<br>
 **Documentación desplegada (Scalar):** [https://vitaltrek-backend.onrender.com/scalar](https://vitaltrek-backend.onrender.com/scalar)<br>
@@ -1084,11 +1078,6 @@ En el Sprint 3 se documentaron con OpenAPI Specification los 41 endpoints implem
 
 | Endpoint | HTTP Verb | Call Syntax | Parameters | Response Example | Response Explanation |
 | --- | --- | --- | --- | --- | --- |
-| `/api/v1/authentication/sign-up` | POST | `POST /api/v1/authentication/sign-up` | Body: `agencyName`, `name`, `username`, `password` | `201 Created` — `{ "id": 3, "username": "owner@agency.pe", "role": "operations_administrator", "agencyId": 2 }` | Registra una agencia y su Operations Administrator. 400 si los datos son inválidos y 409 si el usuario ya existe. No requiere token. |
-| `/api/v1/authentication/sign-in` | POST | `POST /api/v1/authentication/sign-in` | Body: `username`, `password` | `200 OK` — `{ "id": 1, "username": "admin@vitaltrek.demo", "role": "operations_administrator", "agencyId": 1, "token": "eyJ..." }` | Autentica al usuario y devuelve un token bearer válido por 12 horas. 401 si las credenciales son inválidas. No requiere token. |
-| `/api/v1/users` | GET | `GET /api/v1/users` | Header: `Authorization: Bearer <token>` | `200 OK` — lista de usuarios de la agencia | Lista los usuarios de la agencia. Solo Operations Administrator (403 para otros roles). |
-| `/api/v1/users/{id}` | GET | `GET /api/v1/users/{id}` | Path: `id` | `200 OK` — usuario | Obtiene un usuario de la agencia. 404 si no existe. |
-| `/api/v1/users` | POST | `POST /api/v1/users` | Body: `name`, `username`, `password`, `role`, `fieldGuideId`, `identityDocument` | `201 Created` — usuario creado | Crea un usuario Field Guide o Adventure Tourist en la agencia. Solo Operations Administrator; 409 si el usuario ya existe. |
 | `/api/v1/routes` | GET | `GET /api/v1/routes` | — | `200 OK` — `[{ "id": 1, "name": "Cordillera Huayhuash Circuit", "difficulty": "Advanced", "status": "enabled" }]` | Lista las rutas de la agencia (US07). |
 | `/api/v1/routes/{id}` | GET | `GET /api/v1/routes/{id}` | Path: `id` | `200 OK` — ruta | Obtiene una ruta de la agencia. 404 si no existe. |
 | `/api/v1/routes` | POST | `POST /api/v1/routes` | Body: `name`, `origin`, `destination`, `distanceKm`, `elevationGainMeters`, `difficulty`, `estimatedDurationMinutes` | `201 Created` — ruta en estado `draft` | Registra una ruta en borrador (US07). Solo Operations Administrator. |
@@ -1134,20 +1123,15 @@ A continuación se muestran capturas de la interacción con la documentación de
 
 *Figura 5.2.3.6-1. Documentación del VitalTrek Platform API publicada con Scalar en Render.*
 
-![Inicio de sesión ejecutado desde Scalar](../assets/images/chapter-5/sprint3-scalar-sign-in.png)
-
-*Figura 5.2.3.6-2. Ejecución de `POST /api/v1/authentication/sign-in` con el usuario `admin@vitaltrek.demo`: respuesta `200 OK` con el token bearer.*
-
 ![Consulta de rutas ejecutada desde Scalar](../assets/images/chapter-5/sprint3-scalar-routes.png)
 
-*Figura 5.2.3.6-3. Ejecución de `GET /api/v1/routes` con token bearer: respuesta `200 OK` con las cuatro rutas de la agencia.*
+*Figura 5.2.3.6-2. Ejecución de `GET /api/v1/routes` con la cuenta del Operations Administrator: respuesta `200 OK` con las cuatro rutas de la agencia.*
 
 **Commits relacionados con la documentación de servicios:**
 
 | Commit Id | Commit Message | Committed on (Date) |
 | --- | --- | --- |
 | `def4ee0` | chore: rename solution to VitalTrek and add shared infrastructure (configuración de OpenAPI y Scalar) | 2026-10-28 |
-| `3a5c3f6` | feat(iam): add IAM bounded context with JWT authentication (metadatos OpenAPI localizados) | 2026-10-29 |
 | `4514175` | feat(expedition-setup): add routes, checkpoints, expected time windows, route notes and safety protocols | 2026-10-29 |
 | `ebe5c10` | feat(expedition-setup): add expedition groups, field guides, tourist manifest, wearables and participant preparation | 2026-10-29 |
 
@@ -1171,7 +1155,7 @@ En el Sprint 3 se realizó el primer despliegue del RESTful Web Services de Vita
 *Figura 5.2.3.7-1. Servicio MySQL en estado Online en Railway, con Public Networking habilitado y los datos de conexión.*
 
 2. Preparación de la versión en la rama `release/v1.0.0`: cadena de conexión de producción con puerto y SSL, `Dockerfile` que escucha en el puerto asignado por la plataforma y `.dockerignore`. La rama se integró en `main` y `develop` mediante Pull Requests y `main` se etiquetó como `v1.0.0`.
-3. Creación del Web Service `vitaltrek-api` en Render conectado al repositorio `vitaltrek-backend`, con runtime Docker, rama `main` y plan Free, y registro de las variables de entorno de la base de datos y de la clave de firma JWT.
+3. Creación del Web Service `vitaltrek-api` en Render conectado al repositorio `vitaltrek-backend`, con runtime Docker, rama `main` y plan Free, y registro de las variables de entorno de la base de datos y de seguridad.
 
 ![Variables de entorno del servicio en Render](../assets/images/chapter-5/sprint3-deploy-render-env.png)
 
@@ -1183,7 +1167,7 @@ En el Sprint 3 se realizó el primer despliegue del RESTful Web Services de Vita
 
 *Figura 5.2.3.7-3. Despliegue en estado Live en Render.*
 
-5. Verificación del servicio en https://vitaltrek-backend.onrender.com/scalar: el inicio de sesión con `admin@vitaltrek.demo` respondió `200 OK` con el token bearer y `GET /api/v1/routes` respondió `200 OK` con las rutas de la agencia (sección 5.2.3.6).
+5. Verificación del servicio en https://vitaltrek-backend.onrender.com/scalar: `GET /api/v1/routes` respondió `200 OK` con las rutas de la agencia (sección 5.2.3.6).
 
 **Pasos del despliegue de las Web Applications**
 
@@ -1247,7 +1231,7 @@ Durante el Sprint 3, el equipo trabajó sobre los repositorios [vitaltrek-backen
 
 | Integrante | Contribución en el Sprint 3 | Evidencia de GitHub |
 | --- | --- | --- |
-| Cayanchi Avila, Milenko Rubén (`MaxghZZ`) | Implementó el bounded context IAM (autenticación JWT, registro y login), el bounded context Expedition Setup (rutas, checkpoints, grupos de expedición, guías de campo, manifiesto turístico, wearables y preparación de participantes) y el bounded context Field Tracking. Configuró el contenedor Docker, las variables de entorno de producción y el despliegue en Render. Integró el frontend con el RESTful Web Services (IAM y Expedition Setup) y publicó la Release `v1.1.0` del frontend. Revisó y aprobó los PRs de los demás bounded contexts. Commits representativos: `8759081`, `4514175`, `b5331de`, `a6241c8`, `8886380`, `cab65a3`. | **vitaltrek-backend:** [#1](https://github.com/1ASI0729-2620-16712-G4-Nexatech/vitaltrek-backend/pull/1), [#2](https://github.com/1ASI0729-2620-16712-G4-Nexatech/vitaltrek-backend/pull/2), [#3](https://github.com/1ASI0729-2620-16712-G4-Nexatech/vitaltrek-backend/pull/3), [#4](https://github.com/1ASI0729-2620-16712-G4-Nexatech/vitaltrek-backend/pull/4), [#5](https://github.com/1ASI0729-2620-16712-G4-Nexatech/vitaltrek-backend/pull/5), [#6](https://github.com/1ASI0729-2620-16712-G4-Nexatech/vitaltrek-backend/pull/6), [#7](https://github.com/1ASI0729-2620-16712-G4-Nexatech/vitaltrek-backend/pull/7), [#10](https://github.com/1ASI0729-2620-16712-G4-Nexatech/vitaltrek-backend/pull/10)<br>**web-applications:** [#14](https://github.com/1ASI0729-2620-16712-G4-Nexatech/web-applications/pull/14), [#15](https://github.com/1ASI0729-2620-16712-G4-Nexatech/web-applications/pull/15) |
+| Cayanchi Avila, Milenko Rubén (`MaxghZZ`) | Implementó la infraestructura compartida del backend, la base del bounded context IAM (agencias y usuarios), el bounded context Expedition Setup (rutas, checkpoints, grupos de expedición, guías de campo, manifiesto turístico, wearables y preparación de participantes) y el bounded context Field Tracking. Configuró el contenedor Docker, las variables de entorno de producción y el despliegue en Render. Integró el frontend con el RESTful Web Services (IAM y Expedition Setup) y publicó la Release `v1.1.0` del frontend. Revisó y aprobó los PRs de los demás bounded contexts. Commits representativos: `8759081`, `4514175`, `b5331de`, `a6241c8`, `8886380`, `cab65a3`. | **vitaltrek-backend:** [#1](https://github.com/1ASI0729-2620-16712-G4-Nexatech/vitaltrek-backend/pull/1), [#3](https://github.com/1ASI0729-2620-16712-G4-Nexatech/vitaltrek-backend/pull/3), [#4](https://github.com/1ASI0729-2620-16712-G4-Nexatech/vitaltrek-backend/pull/4), [#5](https://github.com/1ASI0729-2620-16712-G4-Nexatech/vitaltrek-backend/pull/5), [#6](https://github.com/1ASI0729-2620-16712-G4-Nexatech/vitaltrek-backend/pull/6), [#7](https://github.com/1ASI0729-2620-16712-G4-Nexatech/vitaltrek-backend/pull/7), [#10](https://github.com/1ASI0729-2620-16712-G4-Nexatech/vitaltrek-backend/pull/10)<br>**web-applications:** [#14](https://github.com/1ASI0729-2620-16712-G4-Nexatech/web-applications/pull/14), [#15](https://github.com/1ASI0729-2620-16712-G4-Nexatech/web-applications/pull/15) |
 | Herrera Enriquez, Diego Fernando (`DerDFHE`) | Implementó el bounded context Safety Monitoring (modelo de dominio EarlyWarningAlert, servicios de aplicación, fachada ACL con ExpectedTimeWindow, persistencia con EF Core, endpoints REST y migración de base de datos). En las Web Applications, configuró el entorno de desarrollo para apuntar al backend local y agregó pruebas unitarias para los flujos de sesión IAM, pantalla de errores y preparación de participantes. Commits representativos: `b4afa03`, `95dda1d`, `ef1b583`, `6e30a3a`, `9d74e83`. | **vitaltrek-backend:** [#13](https://github.com/1ASI0729-2620-16712-G4-Nexatech/vitaltrek-backend/pull/13), [#14](https://github.com/1ASI0729-2620-16712-G4-Nexatech/vitaltrek-backend/pull/14)<br>**web-applications:** [#16](https://github.com/1ASI0729-2620-16712-G4-Nexatech/web-applications/pull/16), [#17](https://github.com/1ASI0729-2620-16712-G4-Nexatech/web-applications/pull/17) |
 | León Naupari, Jorge Mateo (`mateool10`) | Implementó el bounded context Incident Response (modelo de dominio Incident y Notification, servicios de aplicación con validación de sesión de expedición, fachada ACL para contar incidentes, persistencia con EF Core, endpoints REST y migración de base de datos). Colaboró en la integración de los bounded contexts de Expedition Setup mediante pruebas unitarias de reglas de rutas y checkpoints. Commits representativos: `843ef1c`, `b7a9cd7`, `2937cdb`, `3b99692`, `b7318fd`. | **vitaltrek-backend:** [#8](https://github.com/1ASI0729-2620-16712-G4-Nexatech/vitaltrek-backend/pull/8), [#15](https://github.com/1ASI0729-2620-16712-G4-Nexatech/vitaltrek-backend/pull/15) (el [#12](https://github.com/1ASI0729-2620-16712-G4-Nexatech/vitaltrek-backend/pull/12) se cerró y se reemplazó por el #15) |
 | Mendoza Blanco, Ariel Roberto (`Trepequiper`) | Implementó el bounded context Tour Closure completo: modelo de dominio TourSummary, comandos y queries, interfaces de repositorio y servicios, implementaciones de servicios de comando y consulta, repositorio EF Core, configuración de entidad, DTOs de recursos y assembler, endpoints REST en TourSummariesController, registro DI en Program.cs y migración de base de datos. Colaboró en pruebas unitarias de Expedition Setup. Commits representativos: `dd7b0d9`, `268f33f`, `0421678`, `1527d2e`, `4cd43e6`, `5fb3b48`. | **vitaltrek-backend:** [#9](https://github.com/1ASI0729-2620-16712-G4-Nexatech/vitaltrek-backend/pull/9), [#16](https://github.com/1ASI0729-2620-16712-G4-Nexatech/vitaltrek-backend/pull/16) |
@@ -1268,6 +1252,408 @@ Durante el Sprint 3, el equipo trabajó sobre los repositorios [vitaltrek-backen
 ![GitHub Insights de landing-page](../assets/images/chapter-5/sprint3-insights-landing.png)
 
 *Figura 5.2.3.8-4. GitHub Insights (Contributors) del repositorio landing-page.*
+
+### 5.2.4. Sprint 4
+
+El Sprint 4 es el último Sprint del proyecto y tiene como objetivo completar la operación en ruta de VitalTrek e integrarla de extremo a extremo con las Web Applications. El alcance comprende las User Stories US17, US18 y US20 a US32 y las Technical Stories TS08, TS09 y TS10, que habilitan la autenticación con JWT y la autorización por rol y agencia en todo el RESTful Web Services, el inicio del Adventure Tour, la ingesta de telemetría capturada sin cobertura, la sincronización por lotes en cada checkpoint, la evaluación de riesgo en el servidor, la gestión de incidentes con notificaciones por correo mediante un servicio externo (Resend) y el cierre del tour con su Tour Summary. Además, el Sprint incorpora las seis correcciones identificadas en la evaluación heurística de la sección 5.3.3. La estimación total del Sprint es de 91 Story Points.
+
+| Campo | Valor |
+| --- | --- |
+| Sprint Goal | Asegurar el RESTful Web Services con autenticación JWT y autorización por rol y agencia, y completar la operación en ruta de VitalTrek (inicio del tour, telemetría offline, sincronización en checkpoints, alertas tempranas, incidentes con notificación externa y cierre del tour) e integrarla con las Web Applications, junto con las correcciones de la validación con usuarios. |
+| Historias incluidas | US17, US18, US20, US21, US22, US23, US24, US25, US26, US27, US28, US29, US30, US31, US32, TS08, TS09 y TS10 |
+| Total de historias | 18 (3 Technical Stories y 15 User Stories) |
+| Sprint Velocity / Total de Story Points | 91 Story Points |
+| Contextos de dominio | `field-tracking`, `checkpoint-sync`, `safety-monitoring`, `incident-response` y `tour-closure`, integrados con las Web Applications; `iam`, con la autenticación JWT y la autorización por rol y agencia; `expedition-setup`, con las mejoras derivadas de la validación. |
+| Resultado | RESTful Web Services con los siete bounded contexts integrados con las Web Applications y notificaciones por correo mediante Resend; versiones finales `v1.1.0` del RESTful Web Services, `v1.2.0` de las Web Applications y `v1.2.0` del Landing Page. |
+
+#### 5.2.4.1. Sprint Planning 4
+
+La reunión de planificación permitió definir el objetivo, el alcance, las responsabilidades y las tareas del cuarto y último Sprint. El trabajo se enfocó en asegurar el acceso al RESTful Web Services con autenticación JWT, en integrar con las Web Applications los bounded contexts de operación en ruta que en el Sprint 3 quedaron implementados solo en el backend, en incorporar un servicio externo para las notificaciones de emergencia y en corregir los problemas identificados en las entrevistas de validación.
+
+| **Sprint #** | **Sprint 4** |
+| --- | --- |
+| **Sprint Planning Background** |  |
+| Date | 2026-11-18 |
+| Time | 08:00 PM |
+| Location | Reunión virtual en Discord |
+| Prepared By | Herrera Enriquez, Diego Fernando |
+| Attendees (to planning meeting) | Cayanchi Avila, Milenko Rubén / Herrera Enriquez, Diego Fernando / León Naupari, Jorge Mateo / Mendoza Blanco, Ariel Roberto / Rodriguez Rojas, Miler Alexander |
+| Sprint 3 Review Summary | • Se presentó en AV2 la primera versión del RESTful Web Services de VitalTrek (`v1.0.0`), desplegada en Render con base de datos MySQL en Railway, con 36 endpoints documentados con OpenAPI y publicados en Scalar.<br>• Se completaron las 12 historias comprometidas (TS06, TS07 y US07 a US16), equivalentes a 49 Story Points. Las Web Applications `v1.1.0` consumen el API en los flujos de Expedition Setup.<br>• Los bounded contexts Field Tracking, Checkpoint Sync, Safety Monitoring, Incident Response y Tour Closure quedaron implementados en el backend (PR #10 a #16), pero sin integración con las Web Applications.<br>• Las entrevistas de validación (tres por segmento) y la evaluación heurística identificaron seis problemas, tres de severidad 3 y tres de severidad 2, que se incorporan al Sprint 4.<br>• Se publicó el Video About-the-Product y se incrustó en el Landing Page. |
+| Sprint 3 Retrospective Summary | • **Aciertos:** cada integrante lideró un bounded context con su propia feature branch y su Pull Request, de modo que todos participaron en la implementación del RESTful Web Services.<br>• **Aciertos:** el despliegue en Render y Railway permitió realizar las entrevistas de validación sobre el producto desplegado y no sobre prototipos.<br>• **Oportunidad de mejora:** la integración de cinco bounded contexts se concentró entre el 10 y el 11 de noviembre, a pocas horas de la entrega, y su integración con las Web Applications quedó pendiente.<br>• **Oportunidad de mejora:** dos correcciones de despliegue se aplicaron directamente en `main` (`407ab7a` y `cab65a3`) sin una rama `hotfix/*`, por lo que `develop` quedó desfasada hasta el PR #17.<br>• **Acciones para el Sprint 4:** integrar backend y frontend dentro de la misma feature de cada bounded context, aplicar ramas `hotfix/*` para las correcciones en producción y acompañar cada feature con pruebas automatizadas. |
+| **Sprint Goal & User Stories** |  |
+| Sprint 4 Goal | **Our focus is on** securing every operation of VitalTrek's RESTful Web Services with JWT authentication and role- and agency-based authorization, and completing the in-route operation: starting the tour, ingesting the telemetry captured without coverage, synchronizing it at each checkpoint, evaluating risk on the server, managing incidents with e-mail notifications through an external provider and closing the tour with its summary, integrated end to end with the Web Applications.<br>**We believe it delivers** continuous traceability of each expedition and a faster, auditable response to incidents **to** Operations Administrators, Field Guides and Adventure Tourists of the agencies.<br>**This will be confirmed when** a Field Guide starts a tour, synchronizes an offline batch at a checkpoint and sees the group progress updated; an Operations Administrator receives an Early Warning Alert raised by the server, declares an emergency and checks the delivery status of the notification sent through Resend; and the tour is closed with its Tour Summary, all on the deployed products. |
+| Sprint 4 Velocity | 91 Story Points |
+| Sum of Story Points | 91 Story Points (US17, US18, US20, US21, US22, US23, US24, US25, US26, US27, US28, US29, US30, US31, US32, TS08, TS09 y TS10) |
+
+#### 5.2.4.2. Aspect Leaders and Collaborators
+
+La siguiente matriz organiza el liderazgo y la colaboración del equipo durante el Sprint 4, en correspondencia con las tareas registradas en el Sprint Backlog. Cada integrante lidera el bounded context que implementó de extremo a extremo, desde el RESTful Web Services hasta las Web Applications.
+
+| Integrante | Usuario de GitHub | IAM y seguridad (JWT) | Field Tracking y despliegue final | Checkpoint Sync | Safety Monitoring | Incident Response | Tour Closure y notificaciones externas | Mejoras por validación y Landing Page |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Cayanchi Avila, Milenko Rubén | `MaxghZZ` | L | L | C | C | C | C | C |
+| Rodriguez Rojas, Miler Alexander | `Miler2003` | C | C | L | C | C | C | C |
+| Herrera Enriquez, Diego Fernando | `DerDFHE` | C | C | C | L | C | C | L |
+| León Naupari, Jorge Mateo | `mateool10` | C | C | C | C | L | C | C |
+| Mendoza Blanco, Ariel Roberto | `Trepequiper` | C | C | C | C | C | L | C |
+
+**Leyenda:** L = Leader; C = Collaborator.
+
+La autoría de los commits y el estado de integración de cada cambio se detallan en la sección 5.2.4.4.
+
+#### 5.2.4.3. Sprint Backlog 4
+
+El Sprint Backlog 4 se enfoca en completar la operación en ruta de VitalTrek y en integrarla con las Web Applications. Las User Stories y Technical Stories seleccionadas se descompusieron en tasks estimadas entre 4 y 8 horas, cuyo avance se registró en Jira Software con los estados To-do, In-Process, To-Review y Done. Las tasks de mejora por validación responden a los problemas de la sección 5.3.3 y no suman Story Points.
+
+**Enlace público del board:** [Jira — VitalTrek](https://milenkorvu.atlassian.net/jira/software/projects/SCRUM/boards/1/backlog)
+
+| Sprint # | Story Id | Story Title | Task Id | Task Title | Task Description | Estimation (Hours) | Assigned To | Status |
+| --- | --- | --- | --- | --- | --- | ---: | --- | --- |
+| Sprint 4 | TS09 | Seguridad, autenticación y privacidad | T-61 | Registro de agencias e inicio de sesión con JWT | Implementar sign-up y sign-in con contraseñas cifradas mediante BCrypt y emisión de tokens JWT firmados con HS256. | 8 | Cayanchi Avila, Milenko Rubén | Done |
+| Sprint 4 | TS09 | Seguridad, autenticación y privacidad | T-62 | Autorización por roles y gestión de usuarios | Implementar el middleware de autorización por rol y agencia, y los endpoints de consulta y creación de usuarios. | 6 | Mendoza Blanco, Ariel Roberto | Done |
+| Sprint 4 | TS09 | Seguridad, autenticación y privacidad | T-63 | Sesión JWT en las Web Applications | Consumir el inicio de sesión del API, guardar el token con su expiración y enviarlo mediante un interceptor HTTP. | 6 | Herrera Enriquez, Diego Fernando | Done |
+| Sprint 4 | US17 | Inicio del Adventure Tour | T-64 | Inicio atómico de la sesión de seguimiento | Implementar el inicio de la sesión de seguimiento de un grupo preparado en una sola transacción, con validación del guía asignado y de la preparación de los participantes. | 6 | Cayanchi Avila, Milenko Rubén | Done |
+| Sprint 4 | TS09 | Seguridad, autenticación y privacidad | T-65 | Control de acceso al seguimiento | Restringir las operaciones de seguimiento a la agencia del usuario y al Field Guide asignado al grupo. | 5 | Cayanchi Avila, Milenko Rubén | Done |
+| Sprint 4 | US18 | Captura offline de telemetría | T-66 | Ingesta idempotente de telemetría | Implementar la recepción de lotes de telemetría por wearable con identificador de cliente, de modo que un reenvío no duplique lecturas. | 8 | Cayanchi Avila, Milenko Rubén | Done |
+| Sprint 4 | US23 | Actualización del estado del grupo | T-67 | Proyección persistida del progreso | Exponer el progreso persistido de la expedición por sesión y por grupo, con la vista correspondiente a cada rol. | 6 | Cayanchi Avila, Milenko Rubén | Done |
+| Sprint 4 | US20 | Seguimiento del progreso | T-68 | Integración del seguimiento en las Web Applications | Reemplazar el progreso simulado por el consumo de las sesiones, la telemetría y el progreso del API. | 6 | Cayanchi Avila, Milenko Rubén | Done |
+| Sprint 4 | — | Ajustes transversales del API | T-69 | Manejo centralizado de errores localizados | Centralizar las respuestas de error del API con mensajes localizados en inglés y español. | 4 | Cayanchi Avila, Milenko Rubén | Done |
+| Sprint 4 | US22 | Sincronización de la telemetría acumulada | T-70 | Recepción de lotes de sincronización | Recibir en una sola transacción los lotes offline enviados en el checkpoint, con lecturas aceptadas, duplicadas y rechazadas. | 8 | Rodriguez Rojas, Miler Alexander | Done |
+| Sprint 4 | US21 | Registro de llegada al checkpoint | T-71 | Validación de registros y secuencia de paso | Validar los registros offline, exigir una llegada válida al checkpoint y controlar la secuencia de paso por los checkpoints de la ruta. | 6 | Rodriguez Rojas, Miler Alexander | Done |
+| Sprint 4 | TS08 | Sincronización de dispositivos y operación offline | T-72 | Migración de las tablas de lotes | Crear las tablas `sync_batches` y `sync_batch_records` con sus índices únicos. | 4 | Rodriguez Rojas, Miler Alexander | Done |
+| Sprint 4 | TS08 | Sincronización de dispositivos y operación offline | T-73 | Envío de colas offline al API de lotes | Enviar las colas locales de las Web Applications al API de lotes y recuperar los lotes pendientes al reabrir la sincronización. | 6 | Rodriguez Rojas, Miler Alexander | Done |
+| Sprint 4 | US24 | Evaluación de riesgo | T-74 | Evaluación de lecturas sincronizadas en el servidor | Evaluar en el servidor las lecturas aceptadas de cada lote frente a las Expected Time Windows y el rango vital base del participante. | 8 | Herrera Enriquez, Diego Fernando | Done |
+| Sprint 4 | US25 | Generación de alerta temprana | T-75 | Evidencia y transiciones de las alertas | Registrar la evidencia de cada alerta con identidad única, la regla aplicada y las transiciones de estado con su autor. | 6 | Herrera Enriquez, Diego Fernando | Done |
+| Sprint 4 | US24 | Evaluación de riesgo | T-76 | Evaluación periódica de retrasos | Implementar un proceso en segundo plano que evalúe periódicamente las sesiones activas contra el siguiente checkpoint pendiente. | 6 | Herrera Enriquez, Diego Fernando | Done |
+| Sprint 4 | US26 | Recepción de alertas en campo | T-77 | Alertas del servidor en las Web Applications | Limitar las alertas a los grupos del usuario y mostrarlas en el panel de operaciones y en el espacio de la expedición, con su regla, evidencia y trazabilidad. | 6 | Herrera Enriquez, Diego Fernando | Done |
+| Sprint 4 | US27 | Confirmación de incidente | T-78 | Flujo explícito del incidente | Implementar las transiciones explícitas de confirmar, descartar, declarar emergencia, resolver y cerrar, con su historial de cambios. | 8 | León Naupari, Jorge Mateo | Done |
+| Sprint 4 | US28 | Declaración de emergencia | T-79 | Referencia a la alerta de origen | Exponer a Incident Response la referencia de la alerta que origina el incidente y la verificación de correos del personal mediante la capa anticorrupción. | 4 | León Naupari, Jorge Mateo | Done |
+| Sprint 4 | US30 | Registro de la evacuación | T-80 | Acciones de evacuación | Implementar el registro idempotente de las acciones de evacuación de un incidente y su consulta. | 5 | León Naupari, Jorge Mateo | Done |
+| Sprint 4 | US27 | Confirmación de incidente | T-81 | Integración de incidentes en las Web Applications | Conectar los incidentes, la cola de evacuación y las notificaciones con el API, y conservar las acciones locales hasta que el API las confirme. | 8 | León Naupari, Jorge Mateo | Done |
+| Sprint 4 | TS10 | Pruebas automatizadas y observabilidad | T-82 | Pruebas de aceptación de Incident Response | Cubrir con pruebas HTTP los criterios de aceptación del flujo de incidentes para cada rol. | 5 | León Naupari, Jorge Mateo | Done |
+| Sprint 4 | US29 | Notificación de emergencia a destinatarios de prueba | T-83 | Adaptador de Resend para notificaciones | Implementar el adaptador HTTP del servicio externo Resend para el envío de correos y la consulta del estado de entrega, sin credenciales en los archivos versionados. | 8 | Mendoza Blanco, Ariel Roberto | Done |
+| Sprint 4 | TS10 | Pruebas automatizadas y observabilidad | T-84 | Pruebas del adaptador de Resend | Cubrir los resultados de envío y los estados de entrega aceptado, entregado y fallido. | 5 | Mendoza Blanco, Ariel Roberto | Done |
+| Sprint 4 | US31 | Finalización del tour | T-85 | Reglas de cierre del tour | Aplicar la autorización por rol al cierre y las reglas entre contextos: checkpoints pendientes, incidentes abiertos y devolución de wearables. | 6 | Mendoza Blanco, Ariel Roberto | Done |
+| Sprint 4 | US32 | Generación del Tour Summary | T-86 | Agregación del Tour Summary en el servidor | Calcular en el servidor el resumen del tour con participantes, checkpoints, alertas e incidentes, y cubrirlo con pruebas. | 6 | Mendoza Blanco, Ariel Roberto | Done |
+| Sprint 4 | US31 | Finalización del tour | T-87 | Integración del cierre en las Web Applications | Conectar el cierre del tour y la consulta de resúmenes con el API. | 6 | Cayanchi Avila, Milenko Rubén | Done |
+| Sprint 4 | — | Mejoras por validación (sección 5.3.3) | T-88 | Ventanas de tiempo en horas y minutos | Permitir el ingreso de las ventanas de tiempo esperadas en horas y minutos (Problema #1). | 4 | Herrera Enriquez, Diego Fernando | Done |
+| Sprint 4 | — | Mejoras por validación (sección 5.3.3) | T-89 | Duración de la ruta y requisitos para habilitarla | Permitir el ingreso de la duración en días y horas y mostrar los requisitos pendientes de una ruta en borrador (Problemas #2 y #4). | 5 | Herrera Enriquez, Diego Fernando | Done |
+| Sprint 4 | — | Mejoras por validación (sección 5.3.3) | T-90 | Información de salud del participante | Incorporar la información de salud opcional del participante en su preparación (Problema #3). | 5 | León Naupari, Jorge Mateo | Done |
+| Sprint 4 | — | Mejoras por validación (sección 5.3.3) | T-91 | Código operativo y alta del guía con su cuenta | Asignar un código operativo a cada guía y continuar el alta del guía con la creación de su cuenta (Problemas #5 y #6). | 5 | León Naupari, Jorge Mateo | Done |
+| Sprint 4 | — | Versión final de los productos | T-92 | Versión final del Landing Page | Integrar en `develop` los cambios publicados en `main`, incrustar el Video About-the-Team y publicar la versión `v1.2.0`. | 4 | Herrera Enriquez, Diego Fernando | To-do |
+| Sprint 4 | — | Versión final de los productos | T-93 | Versión final del RESTful Web Services | Crear la rama `release/v1.1.0`, integrarla en `main` y `develop`, configurar las variables de Resend en Render y desplegar. | 5 | Cayanchi Avila, Milenko Rubén | To-do |
+| Sprint 4 | — | Versión final de los productos | T-94 | Versión final de las Web Applications | Crear la rama `release/v1.2.0`, integrarla en `main` y `develop` y desplegar en Vercel. | 4 | Rodriguez Rojas, Miler Alexander | To-do |
+
+**Resumen del Sprint Backlog 4**
+
+| Concepto | Valor |
+| --- | ---: |
+| User Stories y Technical Stories asignadas | 18 |
+| Work-items resultantes de la descomposición | 34 |
+| Estimación mínima de una task | 4 horas |
+| Estimación máxima de una task | 8 horas |
+| Total de horas estimadas | 198 |
+| Sum of Story Points | 91 |
+
+**Distribución de la carga por integrante**
+
+| Integrante | Tasks | Horas |
+| --- | ---: | ---: |
+| Cayanchi Avila, Milenko Rubén | 9 | 54 |
+| León Naupari, Jorge Mateo | 7 | 40 |
+| Mendoza Blanco, Ariel Roberto | 5 | 31 |
+| Rodriguez Rojas, Miler Alexander | 5 | 28 |
+| Herrera Enriquez, Diego Fernando | 8 | 45 |
+| **Total** | **34** | **198** |
+
+Las cuatro tasks de mejora por validación responden a la evaluación heurística de la sección 5.3.3, y las tres tasks de versión final corresponden al cierre del ciclo de vida del producto; ninguna de ellas suma Story Points.
+
+#### 5.2.4.4. Development Evidence for Sprint Review
+
+En el Sprint 4 se completó la implementación del RESTful Web Services en el repositorio [vitaltrek-backend](https://github.com/1ASI0729-2620-16712-G4-Nexatech/vitaltrek-backend) y su integración con el repositorio [web-applications](https://github.com/1ASI0729-2620-16712-G4-Nexatech/web-applications). En el backend se implementaron la autenticación con JWT del bounded context IAM (registro de agencias, inicio de sesión con contraseñas cifradas mediante BCrypt y emisión de tokens firmados con HS256), la autorización por rol y agencia en todos los bounded contexts, el inicio atómico de las sesiones de seguimiento, la ingesta idempotente de telemetría, la proyección del progreso, la recepción de lotes de sincronización offline, la evaluación de riesgo en el servidor con un proceso periódico, el flujo explícito de incidentes con acciones de evacuación, el adaptador del servicio externo Resend para las notificaciones por correo y el cierre del tour con el Tour Summary calculado en el servidor. En las Web Applications se reemplazaron los datos simulados por el consumo del API en seguimiento, sincronización, alertas, incidentes y cierre del tour, y se aplicaron las correcciones de la validación con usuarios. Las pruebas automatizadas crecieron de 63 a 281 en el backend y de 12 a 43 en las Web Applications. Todas las contribuciones siguieron GitFlow y Conventional Commits, con una feature branch por bounded context integrada en `develop` mediante Pull Request.
+
+| Repository | Branch | Commit Id | Commit Message | Commit Message Body | Committed on (Date) |
+| --- | --- | --- | --- | --- | --- |
+| 1ASI0729-2620-16712-G4-Nexatech/vitaltrek-backend | `feature/iam-bounded-context` | `3a5c3f6` | feat(iam): add IAM bounded context with JWT authentication | Add agencies and users, sign-up and sign-in, role-based authorization middleware, users endpoints, localized OpenAPI metadata, demo data seeding and initial migration. | 2026-10-29 |
+| 1ASI0729-2620-16712-G4-Nexatech/vitaltrek-backend | `develop` | `b1b43cc` | chore: sync main deployment fixes into develop | Pull Request de `main` hacia `develop` con las correcciones de despliegue de AV2. | 2026-11-25 |
+| 1ASI0729-2620-16712-G4-Nexatech/vitaltrek-backend | `feature/iam-operation-access` | `9c4a107` | fix(iam): enforce tracking access by agency and assigned guide | — | 2026-11-25 |
+| 1ASI0729-2620-16712-G4-Nexatech/vitaltrek-backend | `feature/field-tracking-sessions` | `6287d84` | feat(field-tracking): start prepared expeditions atomically. | — | 2026-11-25 |
+| 1ASI0729-2620-16712-G4-Nexatech/vitaltrek-backend | `feature/shared-architecture-alignment` | `4998dce` | fix(config): restore development connection template. | — | 2026-11-25 |
+| 1ASI0729-2620-16712-G4-Nexatech/vitaltrek-backend | `feature/shared-error-handling` | `b277e49` | refactor(shared): centralize localized API error handling. | — | 2026-11-25 |
+| 1ASI0729-2620-16712-G4-Nexatech/vitaltrek-backend | `feature/telemetry-model` | `130925b` | feat(field-tracking): add idempotent telemetry ingestion. | — | 2026-11-25 |
+| 1ASI0729-2620-16712-G4-Nexatech/vitaltrek-backend | `feature/tracking-progress-projection` | `9a6f2c7` | feat(field-tracking): expose persisted expedition progress by role. | — | 2026-11-25 |
+| 1ASI0729-2620-16712-G4-Nexatech/vitaltrek-backend | `feature/checkpoint-batch-sync` | `4254335` | feat(checkpoint-sync): receive offline sync batches in one transaction. | — | 2026-11-26 |
+| 1ASI0729-2620-16712-G4-Nexatech/vitaltrek-backend | `feature/checkpoint-batch-sync` | `72f4db1` | feat(checkpoint-sync): validate offline records and checkpoint passage sequence. | Per-field rejection codes for readings and record fingerprints to reject altered resends. | 2026-11-26 |
+| 1ASI0729-2620-16712-G4-Nexatech/vitaltrek-backend | `feature/checkpoint-batch-sync` | `7bae185` | feat(checkpoint-sync): add sync batch tables migration. | Creates only sync_batches and sync_batch_records with their unique indexes. | 2026-11-26 |
+| 1ASI0729-2620-16712-G4-Nexatech/vitaltrek-backend | `feature/checkpoint-batch-sync` | `eaf32fc` | fix(checkpoint-sync): require a valid arrival and expose batches for evaluation. | A batch is rejected with 409 SyncBatch.CheckpointArrivalRequired when its arrival is not valid. | 2026-11-26 |
+| 1ASI0729-2620-16712-G4-Nexatech/vitaltrek-backend | `develop` | `68add90` | Feature/checkpoint batch sync | Pull Request #24 de `feature/checkpoint-batch-sync` hacia `develop`. | 2026-11-26 |
+| 1ASI0729-2620-16712-G4-Nexatech/vitaltrek-backend | `feature/safety-evaluation-integration` | `9c61b7d` | feat(safety-monitoring): add alert evidence and demonstration safety rules | — | 2026-11-26 |
+| 1ASI0729-2620-16712-G4-Nexatech/vitaltrek-backend | `feature/safety-evaluation-integration` | `074ecfc` | feat(safety-monitoring): persist alert evidence with a unique evidence identity | — | 2026-11-26 |
+| 1ASI0729-2620-16712-G4-Nexatech/vitaltrek-backend | `feature/safety-evaluation-integration` | `4db58c9` | feat(expedition-setup): expose participant baselines through the ACL facade | — | 2026-11-26 |
+| 1ASI0729-2620-16712-G4-Nexatech/vitaltrek-backend | `feature/safety-evaluation-integration` | `b3d01ba` | feat(safety-monitoring): evaluate accepted sync batch readings on the server | — | 2026-11-26 |
+| 1ASI0729-2620-16712-G4-Nexatech/vitaltrek-backend | `feature/safety-evaluation-integration` | `77a53e0` | feat(safety-monitoring): record alert transitions and keep terminal alerts closed | — | 2026-11-26 |
+| 1ASI0729-2620-16712-G4-Nexatech/vitaltrek-backend | `feature/safety-evaluation-integration` | `c5d0389` | fix(safety-monitoring): evaluate delays only for the next pending checkpoint | — | 2026-11-26 |
+| 1ASI0729-2620-16712-G4-Nexatech/vitaltrek-backend | `feature/safety-evaluation-integration` | `11e0396` | feat(field-tracking): list active sessions for periodic safety evaluation | — | 2026-11-26 |
+| 1ASI0729-2620-16712-G4-Nexatech/vitaltrek-backend | `feature/safety-evaluation-integration` | `8d16fda` | feat(safety-monitoring): add periodic evaluation worker with pending batch | — | 2026-11-26 |
+| 1ASI0729-2620-16712-G4-Nexatech/vitaltrek-backend | `feature/safety-evaluation-integration` | `2cb2333` | fix(safety-monitoring): scope alert reads and changes to the actor's groups | — | 2026-11-26 |
+| 1ASI0729-2620-16712-G4-Nexatech/vitaltrek-backend | `feature/safety-evaluation-integration` | `909fa98` | feat(checkpoint-sync): request safety evaluation after a committed sync batch | — | 2026-11-26 |
+| 1ASI0729-2620-16712-G4-Nexatech/vitaltrek-backend | `develop` | `6de09fe` | Feature/safety evaluation integration | Pull Request #25 de `feature/safety-evaluation-integration` hacia `develop`. | 2026-11-26 |
+| 1ASI0729-2620-16712-G4-Nexatech/vitaltrek-backend | `feature/incident-workflow-integration` | `af36783` | fix(safety-monitoring): add the missing alert evidence migration | The alert evidence, rule, transition actor and unique evidence index were mapped without a migration. | 2026-11-27 |
+| 1ASI0729-2620-16712-G4-Nexatech/vitaltrek-backend | `feature/incident-workflow-integration` | `95eedb4` | feat(acl): expose alert references and staff e-mail checks to Incident Response | Safety Monitoring publishes an identifier-only AlertReference for the incident. | 2026-11-27 |
+| 1ASI0729-2620-16712-G4-Nexatech/vitaltrek-backend | `feature/incident-workflow-integration` | `790f7ae` | feat(incident-response): add explicit incident workflow, evacuation actions and notification port | Confirm, dismiss, declare-emergency, resolve and close are explicit transitions. | 2026-11-27 |
+| 1ASI0729-2620-16712-G4-Nexatech/vitaltrek-backend | `feature/incident-workflow-integration` | `ed7ab95` | feat(expedition-setup): add participant health information and guide operational codes | A tourist saves or clears optional health notes in its own preparation. | 2026-11-27 |
+| 1ASI0729-2620-16712-G4-Nexatech/vitaltrek-backend | `feature/incident-workflow-integration` | `119dfbe` | feat(migrations): add the incident workflow integration migration | Adds incident history, evacuation actions and notification delivery tracking. | 2026-11-27 |
+| 1ASI0729-2620-16712-G4-Nexatech/vitaltrek-backend | `feature/incident-workflow-integration` | `0b32608` | test(incident-response): cover acceptance criteria I T1 to I T6 | HTTP tests through the IAM middleware cover guide, administrator and tourist roles. | 2026-11-27 |
+| 1ASI0729-2620-16712-G4-Nexatech/vitaltrek-backend | `feature/incident-workflow-integration` | `9e5b0a9` | fix(migrations): run the incident workflow migration on MySQL 8 | RenameColumn is rendered by the MySQL provider as a CHANGE that restates the column type. | 2026-11-27 |
+| 1ASI0729-2620-16712-G4-Nexatech/vitaltrek-backend | `develop` | `997f384` | Feature/incident workflow integration | Pull Request #26 de `feature/incident-workflow-integration` hacia `develop`. | 2026-11-27 |
+| 1ASI0729-2620-16712-G4-Nexatech/vitaltrek-backend | `feature/external-notification-provider` | `07c3c14` | feat(notifications): add ResendEmailOptions configuration model | — | 2026-11-28 |
+| 1ASI0729-2620-16712-G4-Nexatech/vitaltrek-backend | `feature/external-notification-provider` | `aa248da` | feat(notifications): add Resend API request and response payloads | — | 2026-11-28 |
+| 1ASI0729-2620-16712-G4-Nexatech/vitaltrek-backend | `feature/external-notification-provider` | `abcb812` | feat(notifications): implement ResendIncidentNotificationSender HTTP adapter | — | 2026-11-28 |
+| 1ASI0729-2620-16712-G4-Nexatech/vitaltrek-backend | `feature/external-notification-provider` | `2af5992` | feat(notifications): add DI registration extension for Resend typed HttpClient | — | 2026-11-28 |
+| 1ASI0729-2620-16712-G4-Nexatech/vitaltrek-backend | `feature/external-notification-provider` | `39d6bb3` | feat(notifications): register Resend notification provider in Program.cs | — | 2026-11-28 |
+| 1ASI0729-2620-16712-G4-Nexatech/vitaltrek-backend | `feature/external-notification-provider` | `13b0746` | chore(notifications): add secret-free Resend configuration section in appsettings | — | 2026-11-28 |
+| 1ASI0729-2620-16712-G4-Nexatech/vitaltrek-backend | `feature/external-notification-provider` | `f29a0e9` | test(notifications): add A T5 HTTP client tests for Resend send outcomes | — | 2026-11-28 |
+| 1ASI0729-2620-16712-G4-Nexatech/vitaltrek-backend | `feature/external-notification-provider` | `6bda5b8` | test(notifications): add delivery status check tests for accepted, delivered and failed outcomes | — | 2026-11-28 |
+| 1ASI0729-2620-16712-G4-Nexatech/vitaltrek-backend | `feature/tour-closure-integration` | `116b200` | feat(tour-closure): enforce IAM authorization and clean CloseTourResource contract | — | 2026-11-28 |
+| 1ASI0729-2620-16712-G4-Nexatech/vitaltrek-backend | `feature/tour-closure-integration` | `2750ceb` | feat(tour-closure): integrate cross-context closure rules and server-side summary aggregation | — | 2026-11-28 |
+| 1ASI0729-2620-16712-G4-Nexatech/vitaltrek-backend | `feature/tour-closure-integration` | `bedf149` | test(tour-closure): cover authorization, closure guards, and server summary aggregation | — | 2026-11-28 |
+| 1ASI0729-2620-16712-G4-Nexatech/vitaltrek-backend | `feature/tour-closure-completion` | `b341b1c` | feat(api): complete tour closure and integrate Resend | — | 2026-11-29 |
+| 1ASI0729-2620-16712-G4-Nexatech/vitaltrek-backend | `develop` | `1b1a4ff` | Feature/tour closure completion | Pull Request #27 de `feature/tour-closure-completion` hacia `develop`. | 2026-11-29 |
+| 1ASI0729-2620-16712-G4-Nexatech/web-applications | `develop` | `f4780d5` | fix: api url and loading issue on dashboard. | Pull Request #19 de `main` hacia `develop` con las correcciones de despliegue de AV2. | 2026-11-25 |
+| 1ASI0729-2620-16712-G4-Nexatech/web-applications | `feature/field-tracking-integration` | `6d231ce` | feat(field-tracking): integrate expedition tracking. | — | 2026-11-25 |
+| 1ASI0729-2620-16712-G4-Nexatech/web-applications | `feature/checkpoint-batch-sync` | `6d040a9` | feat(checkpoint-sync): send offline queues to the real sync batch API. | CheckpointSyncApi uses BaseApi and the clientBatchId contract of the API. | 2026-11-26 |
+| 1ASI0729-2620-16712-G4-Nexatech/web-applications | `feature/checkpoint-batch-sync` | `09c143e` | fix(checkpoint-sync): recover pending batches and require a valid arrival. | Migrate captures from the agency queue when Synchronization opens. | 2026-11-26 |
+| 1ASI0729-2620-16712-G4-Nexatech/web-applications | `feature/checkpoint-sync-completion` | `4dcc24a` | fix(checkpoint-sync): complete offline batch synchronization | — | 2026-11-26 |
+| 1ASI0729-2620-16712-G4-Nexatech/web-applications | `feature/safety-evaluation-integration` | `60bef68` | feat(safety-monitoring): consume the alerts API and drop client-side risk rules | — | 2026-11-27 |
+| 1ASI0729-2620-16712-G4-Nexatech/web-applications | `feature/safety-evaluation-integration` | `75c0556` | feat(safety-monitoring): show alert rule, evidence, capture time and audit trail | — | 2026-11-27 |
+| 1ASI0729-2620-16712-G4-Nexatech/web-applications | `feature/safety-evaluation-integration` | `5fe08c8` | feat(safety-monitoring): show server alerts in the operations dashboard and expedition workspace | — | 2026-11-27 |
+| 1ASI0729-2620-16712-G4-Nexatech/web-applications | `feature/expedition-time-usability` | `ae4c104` | feat(expedition-setup): add duration units and route readiness rules | — | 2026-11-27 |
+| 1ASI0729-2620-16712-G4-Nexatech/web-applications | `feature/expedition-time-usability` | `f73a80f` | feat(expedition-setup): enter route duration in days and hours and explain draft routes | — | 2026-11-27 |
+| 1ASI0729-2620-16712-G4-Nexatech/web-applications | `feature/expedition-time-usability` | `0c830a3` | feat(expedition-setup): enter segment windows in hours and minutes and separate enable from start requirements | — | 2026-11-27 |
+| 1ASI0729-2620-16712-G4-Nexatech/web-applications | `feature/incident-workflow-integration` | `f574224` | feat(incident-response): connect incidents, evacuation queue and notifications to the API | IncidentResponseApi now extends BaseApi and uses the explicit transition endpoints. | 2026-11-27 |
+| 1ASI0729-2620-16712-G4-Nexatech/web-applications | `feature/incident-workflow-integration` | `f71d93f` | feat(expedition-setup): add optional participant health information | The tourist saves or clears its own health information from its preparation. | 2026-11-27 |
+| 1ASI0729-2620-16712-G4-Nexatech/web-applications | `feature/incident-workflow-integration` | `07d5a42` | feat(iam): link guide profile registration with account creation | The administrator saves the guide profile and continues with its account. | 2026-11-27 |
+| 1ASI0729-2620-16712-G4-Nexatech/web-applications | `feature/incident-workflow-integration` | `e8f2988` | test(incident-response): cover the API integration of incidents, health data and guide accounts | Tests run the stores against an HTTP double of the RESTful API. | 2026-11-27 |
+| 1ASI0729-2620-16712-G4-Nexatech/web-applications | `feature/incident-workflow-integration` | `398c3be` | fix(incident-response): keep evacuations and notice identities until the API confirms them | — | 2026-11-27 |
+| 1ASI0729-2620-16712-G4-Nexatech/web-applications | `feature/incident-workflow-integration` | `97634b2` | fix(incident-response): preserve notification ID until confirmed | — | 2026-11-27 |
+| 1ASI0729-2620-16712-G4-Nexatech/web-applications | `feature/tour-closure-completion` | `8ea5c96` | feat(webapp): connect tour closure and summaries to the API | — | 2026-11-29 |
+| 1ASI0729-2620-16712-G4-Nexatech/web-applications | `develop` | `22e32b3` | feat(webapp): connect tour closure and summaries to the API | Pull Request #25 de `feature/tour-closure-completion` hacia `develop`. | 2026-11-29 |
+
+En el repositorio [landing-page](https://github.com/1ASI0729-2620-16712-G4-Nexatech/landing-page) no se registraron commits entre el inicio del Sprint 4 y la fecha de corte de esta sección; su versión final se publica con la task T-92.
+
+**Pull Requests del Sprint 4**
+
+Los cambios del RESTful Web Services y de su integración con las Web Applications se incorporaron mediante los siguientes Pull Requests, consultados en GitHub.
+
+| Repositorio | PR | Contenido | Autor | Rama | Fecha de integración | Estado |
+| --- | --- | --- | --- | --- | --- | --- |
+| [vitaltrek-backend](https://github.com/1ASI0729-2620-16712-G4-Nexatech/vitaltrek-backend) | [#2](https://github.com/1ASI0729-2620-16712-G4-Nexatech/vitaltrek-backend/pull/2) | Bounded context IAM con autenticación JWT | `MaxghZZ` | `feature/iam-bounded-context → develop` | 2026-10-29 | Integrado |
+| [vitaltrek-backend](https://github.com/1ASI0729-2620-16712-G4-Nexatech/vitaltrek-backend) | [#17](https://github.com/1ASI0729-2620-16712-G4-Nexatech/vitaltrek-backend/pull/17) | Sincronización de las correcciones de despliegue de AV2 | `MaxghZZ` | `main → develop` | 2026-11-25 | Integrado |
+| [vitaltrek-backend](https://github.com/1ASI0729-2620-16712-G4-Nexatech/vitaltrek-backend) | [#18](https://github.com/1ASI0729-2620-16712-G4-Nexatech/vitaltrek-backend/pull/18) | Control de acceso al seguimiento por agencia y guía asignado | `MaxghZZ` | `feature/iam-operation-access → develop` | 2026-11-25 | Integrado |
+| [vitaltrek-backend](https://github.com/1ASI0729-2620-16712-G4-Nexatech/vitaltrek-backend) | [#19](https://github.com/1ASI0729-2620-16712-G4-Nexatech/vitaltrek-backend/pull/19) | Inicio atómico de las sesiones de seguimiento | `MaxghZZ` | `feature/field-tracking-sessions → develop` | 2026-11-25 | Integrado |
+| [vitaltrek-backend](https://github.com/1ASI0729-2620-16712-G4-Nexatech/vitaltrek-backend) | [#20](https://github.com/1ASI0729-2620-16712-G4-Nexatech/vitaltrek-backend/pull/20) | Restauración de la plantilla de conexión de desarrollo | `MaxghZZ` | `feature/shared-architecture-alignment → develop` | 2026-11-25 | Integrado |
+| [vitaltrek-backend](https://github.com/1ASI0729-2620-16712-G4-Nexatech/vitaltrek-backend) | [#21](https://github.com/1ASI0729-2620-16712-G4-Nexatech/vitaltrek-backend/pull/21) | Manejo centralizado de errores localizados | `MaxghZZ` | `feature/shared-error-handling → develop` | 2026-11-25 | Integrado |
+| [vitaltrek-backend](https://github.com/1ASI0729-2620-16712-G4-Nexatech/vitaltrek-backend) | [#22](https://github.com/1ASI0729-2620-16712-G4-Nexatech/vitaltrek-backend/pull/22) | Ingesta idempotente de telemetría | `MaxghZZ` | `feature/telemetry-model → develop` | 2026-11-25 | Integrado |
+| [vitaltrek-backend](https://github.com/1ASI0729-2620-16712-G4-Nexatech/vitaltrek-backend) | [#23](https://github.com/1ASI0729-2620-16712-G4-Nexatech/vitaltrek-backend/pull/23) | Progreso persistido de la expedición por rol | `MaxghZZ` | `feature/tracking-progress-projection → develop` | 2026-11-25 | Integrado |
+| [vitaltrek-backend](https://github.com/1ASI0729-2620-16712-G4-Nexatech/vitaltrek-backend) | [#24](https://github.com/1ASI0729-2620-16712-G4-Nexatech/vitaltrek-backend/pull/24) | Sincronización de lotes offline en checkpoints | `maxrodev` | `feature/checkpoint-batch-sync → develop` | 2026-11-26 | Integrado |
+| [vitaltrek-backend](https://github.com/1ASI0729-2620-16712-G4-Nexatech/vitaltrek-backend) | [#25](https://github.com/1ASI0729-2620-16712-G4-Nexatech/vitaltrek-backend/pull/25) | Evaluación de riesgo en el servidor y evidencia de alertas | `DerDFHE` | `feature/safety-evaluation-integration → develop` | 2026-11-26 | Integrado |
+| [vitaltrek-backend](https://github.com/1ASI0729-2620-16712-G4-Nexatech/vitaltrek-backend) | [#26](https://github.com/1ASI0729-2620-16712-G4-Nexatech/vitaltrek-backend/pull/26) | Flujo de incidentes, evacuaciones, información de salud y códigos de guía | `mateool10` | `feature/incident-workflow-integration → develop` | 2026-11-27 | Integrado |
+| [vitaltrek-backend](https://github.com/1ASI0729-2620-16712-G4-Nexatech/vitaltrek-backend) | [#27](https://github.com/1ASI0729-2620-16712-G4-Nexatech/vitaltrek-backend/pull/27) | Cierre del tour, Tour Summary e integración de Resend (incluye `feature/tour-closure-integration` y el adaptador de `feature/external-notification-provider`) | `MaxghZZ` | `feature/tour-closure-completion → develop` | 2026-11-29 | Integrado |
+| [web-applications](https://github.com/1ASI0729-2620-16712-G4-Nexatech/web-applications) | [#19](https://github.com/1ASI0729-2620-16712-G4-Nexatech/web-applications/pull/19) | Sincronización de las correcciones de despliegue de AV2 | `MaxghZZ` | `main → develop` | 2026-11-25 | Integrado |
+| [web-applications](https://github.com/1ASI0729-2620-16712-G4-Nexatech/web-applications) | [#20](https://github.com/1ASI0729-2620-16712-G4-Nexatech/web-applications/pull/20) | Integración del seguimiento de expediciones | `MaxghZZ` | `feature/field-tracking-integration → develop` | 2026-11-25 | Integrado |
+| [web-applications](https://github.com/1ASI0729-2620-16712-G4-Nexatech/web-applications) | [#21](https://github.com/1ASI0729-2620-16712-G4-Nexatech/web-applications/pull/21) | Sincronización offline por lotes (incluye `feature/checkpoint-batch-sync`) | `MaxghZZ` | `feature/checkpoint-sync-completion → develop` | 2026-11-26 | Integrado |
+| [web-applications](https://github.com/1ASI0729-2620-16712-G4-Nexatech/web-applications) | [#22](https://github.com/1ASI0729-2620-16712-G4-Nexatech/web-applications/pull/22) | Alertas del servidor en el panel y en el espacio de la expedición | `DerDFHE` | `feature/safety-evaluation-integration → develop` | 2026-11-27 | Integrado |
+| [web-applications](https://github.com/1ASI0729-2620-16712-G4-Nexatech/web-applications) | [#23](https://github.com/1ASI0729-2620-16712-G4-Nexatech/web-applications/pull/23) | Duración y ventanas de tiempo en unidades de la agencia y requisitos de rutas | `DerDFHE` | `feature/expedition-time-usability → develop` | 2026-11-27 | Integrado |
+| [web-applications](https://github.com/1ASI0729-2620-16712-G4-Nexatech/web-applications) | [#24](https://github.com/1ASI0729-2620-16712-G4-Nexatech/web-applications/pull/24) | Integración de incidentes, información de salud y alta de guías con cuenta | `mateool10` | `feature/incident-workflow-integration → develop` | 2026-11-27 | Integrado |
+| [web-applications](https://github.com/1ASI0729-2620-16712-G4-Nexatech/web-applications) | [#25](https://github.com/1ASI0729-2620-16712-G4-Nexatech/web-applications/pull/25) | Cierre del tour y resúmenes | `MaxghZZ` | `feature/tour-closure-completion → develop` | 2026-11-29 | Integrado |
+
+#### 5.2.4.5. Execution Evidence for Sprint Review
+
+Al cierre del Sprint 4, las Web Applications de VitalTrek consumen el RESTful Web Services en todos los flujos de la solución. El inicio de sesión obtiene un token JWT que se envía en cada solicitud, y el API restringe cada operación según el rol y la agencia del usuario. Además de Expedition Setup, integrado en el Sprint 3, el Field Guide inicia el tour, captura la telemetría sin cobertura y la sincroniza por lotes al llegar a cada checkpoint; el servidor evalúa las lecturas y el progreso, y genera Early Warning Alerts que el Operations Administrator y el Field Guide visualizan con su regla y evidencia. Ante una alerta, el Field Guide confirma o descarta el incidente, el Operations Administrator declara la emergencia y envía la notificación por correo mediante Resend, se registran las acciones de evacuación y, al terminar, se cierra el tour con su Tour Summary. Las pantallas de configuración incorporan las correcciones de la validación con usuarios.
+
+La validación funcional del Sprint 4 cubre los escenarios principales de las historias integradas entre las Web Applications y el RESTful Web Services.
+
+| Historia | Escenario de validación | Resultado esperado |
+| --- | --- | --- |
+| TS09 | Iniciar sesión con credenciales válidas e inválidas; consultar un endpoint sin token y con un rol no autorizado. | El inicio de sesión devuelve un token JWT; las credenciales inválidas responden `401`, la ausencia de token `401` y el rol no autorizado `403`. |
+| US17 | Con el rol de Field Guide, iniciar el tour de un grupo preparado; intentar iniciarlo con un guía no asignado. | La sesión de seguimiento se crea en estado activo; el guía no asignado recibe `403` y un segundo inicio responde `409`. |
+| US18 y TS08 | Enviar un lote de telemetría capturada sin cobertura y reenviarlo con los mismos identificadores de cliente. | Las lecturas se almacenan una sola vez; el reenvío no duplica registros. |
+| US21 y US22 | Sincronizar en un checkpoint un lote offline con lecturas y paso por checkpoint; repetir el lote y enviar uno sin llegada válida. | El lote responde `202` con lecturas aceptadas, duplicadas y rechazadas; el lote sin llegada válida responde `409`. |
+| US20 y US23 | Consultar el progreso del grupo después de la sincronización con los roles de Operations Administrator y Adventure Tourist. | El progreso muestra los checkpoints confirmados, el siguiente checkpoint y el porcentaje estimado; cada rol ve la información que le corresponde. |
+| US24 y US25 | Sincronizar lecturas fuera de la ventana de tiempo esperada o del rango vital base. | El servidor genera una Early Warning Alert con su regla, severidad y evidencia. |
+| US26 | Con el rol de Field Guide, consultar las alertas y reconocer una de su grupo; intentar consultar la alerta de otro grupo. | Las alertas se listan por prioridad y la transición queda registrada; la alerta ajena responde `404`. |
+| US27 | Confirmar un incidente asociado a una alerta y descartar otro. | Cada incidente registra la transición con su autor y fecha en el historial. |
+| US28 y US29 | Declarar la emergencia de un incidente confirmado, enviar la notificación por correo y consultar su estado de entrega. | La notificación se envía mediante Resend a una cuenta del personal incluida en la lista autorizada y su estado pasa a `accepted` y luego a `delivered` o `failed`; antes de declarar la emergencia el envío es rechazado. |
+| US30 | Registrar una acción de evacuación y reenviarla con el mismo identificador de cliente. | La acción se registra una sola vez y aparece en el historial del incidente. |
+| US31 y US32 | Cerrar el tour con alertas activas y con un incidente abierto; luego reconocer las alertas, cerrar el incidente, cerrar el tour con la devolución de los wearables y consultar el Tour Summary. | Con alertas activas o incidentes abiertos el cierre responde `409`; resueltos ambos, el tour se cierra con `201` y el resumen muestra participantes, checkpoints, alertas e incidentes. |
+| Mejoras por validación | Registrar una ruta con duración en días y horas, ventanas en horas y minutos, información de salud del participante y un guía con su cuenta. | Los valores se convierten correctamente, la ruta en borrador indica sus requisitos pendientes y el guía se identifica por su código operativo. |
+
+#### 5.2.4.6. Services Documentation Evidence for Sprint Review
+
+En el Sprint 4 se documentaron con OpenAPI Specification 44 endpoints adicionales, con lo que el RESTful Web Services de VitalTrek alcanza 80 endpoints documentados. Los nuevos endpoints corresponden a la autenticación con JWT y la gestión de usuarios del bounded context IAM, a los bounded contexts Field Tracking, Checkpoint Sync, Safety Monitoring, Incident Response y Tour Closure, y a la información de salud del participante en Expedition Setup. Al igual que en el Sprint 3, la especificación se genera a partir del proyecto ASP.NET Core con `Microsoft.AspNetCore.OpenApi` y se publica mediante **Scalar**, que permite explorar y ejecutar cada operación desde el navegador.
+
+**Repositorio:** [vitaltrek-backend](https://github.com/1ASI0729-2620-16712-G4-Nexatech/vitaltrek-backend)<br>
+**Documentación desplegada (Scalar):** [https://vitaltrek-backend.onrender.com/scalar](https://vitaltrek-backend.onrender.com/scalar)<br>
+**Especificación OpenAPI:** [https://vitaltrek-backend.onrender.com/openapi/v1.json](https://vitaltrek-backend.onrender.com/openapi/v1.json)
+
+| Endpoint | HTTP Verb | Call Syntax | Parameters | Response Example | Response Explanation |
+| --- | --- | --- | --- | --- | --- |
+| `/api/v1/authentication/sign-up` | POST | `POST /api/v1/authentication/sign-up` | Body: `agencyName`, `name`, `username`, `password` | `201 Created` — `{ "id": 3, "username": "owner@agency.pe", "role": "operations_administrator", "agencyId": 2 }` | Registra una agencia y su Operations Administrator. 400 si los datos son inválidos y 409 si el usuario ya existe. No requiere token. |
+| `/api/v1/authentication/sign-in` | POST | `POST /api/v1/authentication/sign-in` | Body: `username`, `password` | `200 OK` — `{ "id": 1, "username": "admin@vitaltrek.demo", "role": "operations_administrator", "agencyId": 1, "token": "eyJ..." }` | Autentica al usuario y devuelve un token bearer válido por 12 horas. 401 si las credenciales son inválidas. No requiere token. |
+| `/api/v1/users` | GET | `GET /api/v1/users` | Header: `Authorization: Bearer <token>` | `200 OK` — lista de usuarios de la agencia | Lista los usuarios de la agencia. Solo Operations Administrator (403 para otros roles). |
+| `/api/v1/users/{id}` | GET | `GET /api/v1/users/{id}` | Path: `id` | `200 OK` — usuario | Obtiene un usuario de la agencia. 404 si no existe. |
+| `/api/v1/users` | POST | `POST /api/v1/users` | Body: `name`, `username`, `password`, `role`, `fieldGuideId`, `identityDocument` | `201 Created` — usuario creado | Crea un usuario Field Guide o Adventure Tourist en la agencia. Solo Operations Administrator; 409 si el usuario ya existe. |
+| `/api/v1/participant-preparations/{id}/health-information` | PUT | `PUT /api/v1/participant-preparations/{id}/health-information` | Path: `id`; Body: `healthNotes` (opcional, máximo 500 caracteres) | `200 OK` — preparación con la información de salud | El Adventure Tourist registra o borra la información de salud de su propia preparación. |
+| `/api/v1/tracking-sessions` | GET | `GET /api/v1/tracking-sessions` | Header: `Authorization: Bearer <token>` | `200 OK` — `[{ "id": 1, "agencyId": 1, "expeditionGroupId": 3, "startedAt": "2026-11-26T08:00:00-05:00", "endedAt": null, "status": "active" }]` | Lista las sesiones de seguimiento visibles para el Operations Administrator o el Field Guide. |
+| `/api/v1/tracking-sessions/{id}` | GET | `GET /api/v1/tracking-sessions/{id}` | Path: `id` | `200 OK` — sesión de seguimiento | Obtiene una sesión de seguimiento. 404 si no existe en la agencia. |
+| `/api/v1/tracking-sessions` | POST | `POST /api/v1/tracking-sessions` | Body: `expeditionGroupId` | `201 Created` — sesión en estado `active` | Inicia el Adventure Tour de un grupo preparado (US17). Solo el Field Guide asignado; 409 si el grupo no está preparado o ya tiene una sesión activa. |
+| `/api/v1/tracking-sessions/{sessionId}/telemetry-records` | GET | `GET /api/v1/tracking-sessions/{sessionId}/telemetry-records` | Path: `sessionId` | `200 OK` — lista de lecturas | Lista las lecturas de telemetría de la sesión. |
+| `/api/v1/tracking-sessions/{sessionId}/telemetry-records` | POST | `POST /api/v1/tracking-sessions/{sessionId}/telemetry-records` | Path: `sessionId`; Body: `wearableDeviceId`, `records[]` (`latitude`, `longitude`, `altitude`, `recordedAt`, `clientRecordId`, `heartRate`, `battery`, `deviationMeters`; máximo 500) | `201 Created` — lecturas almacenadas | Registra la telemetría capturada sin cobertura (US18). Las lecturas con un `clientRecordId` ya recibido no se duplican. Solo Field Guide. |
+| `/api/v1/tracking-sessions/{sessionId}/progress` | GET | `GET /api/v1/tracking-sessions/{sessionId}/progress` | Path: `sessionId` | `200 OK` — `{ "sessionId": 1, "totalCheckpoints": 3, "confirmedCheckpointsCount": 1, "estimatedProgressPercentage": 33, "nextCheckpoint": { "checkpointId": 2, "sequenceOrder": 2 } }` | Devuelve el progreso persistido de la sesión (US20 y US23). |
+| `/api/v1/expedition-groups/{groupId}/tracking-progress` | GET | `GET /api/v1/expedition-groups/{groupId}/tracking-progress` | Path: `groupId` | `200 OK` — progreso del grupo | Devuelve el progreso de la sesión del grupo. Disponible también para el Adventure Tourist del grupo. |
+| `/api/v1/checkpoint-passages` | POST | `POST /api/v1/checkpoint-passages` | Body: `sessionId`, `checkpointId`, `passedAt` | `201 Created` — `{ "id": 4, "sessionId": 1, "checkpointId": 2, "fieldGuideId": 2, "passedAt": "2026-11-26T10:15:00-05:00", "status": "synced" }` | Registra la llegada del grupo a un checkpoint (US21). Solo Field Guide; 409 si se incumple la secuencia de la ruta. |
+| `/api/v1/checkpoint-passages/{id}` | GET | `GET /api/v1/checkpoint-passages/{id}` | Path: `id` | `200 OK` — paso por checkpoint | Obtiene un paso por checkpoint. 404 si no existe. |
+| `/api/v1/checkpoint-passages` | GET | `GET /api/v1/checkpoint-passages` | Query: `sessionId` | `200 OK` — lista de pasos | Lista los pasos por checkpoint de una sesión. |
+| `/api/v1/sync-batches` | POST | `POST /api/v1/sync-batches` | Body: `clientBatchId`, `sessionId`, `checkpointId`, `readings[]`, `passages[]` (máximo 500 por lista) | `202 Accepted` — `{ "batchId": 7, "acceptedRecordIds": ["…"], "duplicateRecordIds": [], "rejectedRecords": [], "evaluationStatus": "evaluated" }` | Recibe en una sola transacción el lote offline sincronizado en el checkpoint (US22 y TS08) y evalúa sus lecturas en el servidor al confirmarlo. 409 si el lote no incluye una llegada válida. |
+| `/api/v1/sync-batches/{id}` | GET | `GET /api/v1/sync-batches/{id}` | Path: `id` | `200 OK` — lote con su estado de evaluación | Consulta un lote y el resultado de su evaluación. |
+| `/api/v1/early-warning-alerts` | POST | `POST /api/v1/early-warning-alerts` | Body: `sessionId`, `checkpointId` (opcional), `alertType`, `severity`, `description` | `201 Created` — alerta en estado `active` | Registra una alerta manual (US25). `alertType`: `delay`, `vital_sign_anomaly`, `route_deviation`, `other`; `severity`: `low`, `medium`, `high`, `critical`. |
+| `/api/v1/early-warning-alerts/evaluations` | POST | `POST /api/v1/early-warning-alerts/evaluations` | Body: `sessionId` | `200 OK` — alertas generadas | Evalúa los retrasos de una sesión activa frente a las Expected Time Windows (US24). 409 si ya hay una evaluación en curso. |
+| `/api/v1/early-warning-alerts/{id}` | GET | `GET /api/v1/early-warning-alerts/{id}` | Path: `id` | `200 OK` — `{ "id": 5, "alertType": "delay", "severity": "high", "status": "active", "rule": "checkpoint_delay", "evidence": { "observedValue": 95, "expectedMaximum": 60, "unit": "minutes" } }` | Obtiene una alerta con su regla y evidencia. 404 si no pertenece a los grupos del usuario. |
+| `/api/v1/early-warning-alerts` | GET | `GET /api/v1/early-warning-alerts` | Query opcional: `sessionId` | `200 OK` — lista de alertas | Lista las alertas de los grupos del usuario (US26). |
+| `/api/v1/early-warning-alerts/{id}/status` | PATCH | `PATCH /api/v1/early-warning-alerts/{id}/status` | Path: `id`; Body: `status` (`acknowledged`, `dismissed`, `resolved`) | `200 OK` — alerta con el nuevo estado | Cambia el estado de la alerta y registra la transición con su autor. 409 ante una transición inválida. |
+| `/api/v1/incidents` | POST | `POST /api/v1/incidents` | Body: `sessionId`, `incidentType`, `severity`, `description`, `reportedAt`, `alertId` (opcional) | `201 Created` — incidente reportado | Reporta un incidente, opcionalmente asociado a la alerta que lo origina. `incidentType`: `medical`, `accident`, `missing`, `environmental`; `severity`: `low`, `medium`, `high`, `critical`. |
+| `/api/v1/incidents/{id}` | GET | `GET /api/v1/incidents/{id}` | Path: `id` | `200 OK` — incidente con su historial `statusChanges` | Obtiene un incidente y su historial de transiciones. |
+| `/api/v1/incidents` | GET | `GET /api/v1/incidents` | Query opcional: `sessionId` | `200 OK` — lista de incidentes | Lista los incidentes de la agencia. |
+| `/api/v1/incidents/{id}/status` | PATCH | `PATCH /api/v1/incidents/{id}/status` | Path: `id`; Body: `status`, `note` (opcional) | `200 OK` — incidente actualizado | Cambia el estado del incidente de forma genérica. 409 ante una transición inválida. |
+| `/api/v1/incidents/{id}/confirm` | PATCH | `PATCH /api/v1/incidents/{id}/confirm` | Path: `id`; Body: `note` (opcional) | `200 OK` — incidente confirmado | El Field Guide confirma el incidente (US27). |
+| `/api/v1/incidents/{id}/dismiss` | PATCH | `PATCH /api/v1/incidents/{id}/dismiss` | Path: `id`; Body: `note` (opcional) | `200 OK` — incidente descartado | El Field Guide descarta el incidente (US27). |
+| `/api/v1/incidents/{id}/declare-emergency` | PATCH | `PATCH /api/v1/incidents/{id}/declare-emergency` | Path: `id`; Body: `note` (opcional) | `200 OK` — incidente en emergencia | Declara la emergencia de un incidente confirmado (US28). |
+| `/api/v1/incidents/{id}/resolve` | PATCH | `PATCH /api/v1/incidents/{id}/resolve` | Path: `id`; Body: `note` (opcional) | `200 OK` — incidente resuelto | Marca el incidente como resuelto. |
+| `/api/v1/incidents/{id}/close` | PATCH | `PATCH /api/v1/incidents/{id}/close` | Path: `id`; Body: `note` (opcional) | `200 OK` — incidente cerrado | Cierra el incidente; deja de contarse como abierto en el cierre del tour. |
+| `/api/v1/incidents/{incidentId}/notifications` | POST | `POST /api/v1/incidents/{incidentId}/notifications` | Path: `incidentId`; Body: `recipientEmail`, `notificationId` (opcional, lo genera el servidor si no se envía), `recipientType` (opcional, por defecto `agency_staff`) | `201 Created` — `{ "notificationId": "…", "recipientEmail": "…", "channel": "email", "status": "accepted", "attemptCount": 1, "providerMessageId": "…" }` | Envía la notificación de emergencia por correo mediante Resend (US29). Solo Operations Administrator y solo para incidentes con emergencia declarada; el destinatario debe ser una cuenta del personal de la agencia (Operations Administrator o Field Guide) incluida en la lista de destinatarios autorizados. Con un `notificationId` ya registrado responde `200` sin reenviar. |
+| `/api/v1/incidents/{incidentId}/notifications` | GET | `GET /api/v1/incidents/{incidentId}/notifications` | Path: `incidentId` | `200 OK` — lista de notificaciones | Lista las notificaciones del incidente con su estado de entrega. |
+| `/api/v1/incidents/{incidentId}/notifications/{notificationId}` | GET | `GET /api/v1/incidents/{incidentId}/notifications/{notificationId}` | Path: `incidentId`, `notificationId` (GUID) | `200 OK` — notificación | Obtiene una notificación. 404 si no existe. |
+| `/api/v1/incidents/{incidentId}/notifications/{notificationId}/attempts` | POST | `POST /api/v1/incidents/{incidentId}/notifications/{notificationId}/attempts` | Path: `incidentId`, `notificationId` | `200 OK` — notificación con un nuevo intento | Reintenta el envío de una notificación fallida o pendiente. 409 si ya fue entregada. |
+| `/api/v1/incidents/{incidentId}/notifications/{notificationId}/status-checks` | POST | `POST /api/v1/incidents/{incidentId}/notifications/{notificationId}/status-checks` | Path: `incidentId`, `notificationId` | `200 OK` — `{ "status": "delivered", "deliveredAt": "2026-11-28T12:10:00-05:00" }` | Consulta a Resend el estado de entrega y lo actualiza: `pending`, `accepted`, `delivered` o `failed`. |
+| `/api/v1/incidents/{incidentId}/evacuation-actions` | POST | `POST /api/v1/incidents/{incidentId}/evacuation-actions` | Path: `incidentId`; Body: `clientActionId`, `description`, `location` (opcional), `status`, `recordedAt` | `201 Created` — acción de evacuación | Registra una acción de evacuación (US30). `status`: `in_progress`, `completed`, `aborted`; con un `clientActionId` ya registrado responde `200` sin duplicar. Solo Field Guide. |
+| `/api/v1/incidents/{incidentId}/evacuation-actions` | GET | `GET /api/v1/incidents/{incidentId}/evacuation-actions` | Path: `incidentId` | `200 OK` — lista de acciones | Lista las acciones de evacuación del incidente. |
+| `/api/v1/tour-summaries` | POST | `POST /api/v1/tour-summaries` | Body: `expeditionGroupId`, `trackingSessionId`, `returns[]` (`wearableId`, `condition`: `good`, `maintenance` o `lost`), `notes`, `pendingLocalRecordCount`, `acknowledgeOpenIncidents`, `acknowledgeIncomplete` | `201 Created` — `{ "id": 1, "expeditionGroupId": 1, "totalParticipants": 5, "checkpointsReached": 1, "alertsRaised": 2, "incidentsReported": 1, "status": "Draft" }` | Cierra el tour, registra la devolución de cada wearable asignado y genera el Tour Summary en el servidor (US31 y US32). 409 si quedan alertas activas o incidentes abiertos sin confirmación explícita; 400 si falta la devolución de algún wearable o el motivo al cerrar con observaciones; si el tour ya estaba cerrado responde `200`. |
+| `/api/v1/tour-summaries/{id}/publish` | POST | `POST /api/v1/tour-summaries/{id}/publish` | Path: `id` | `200 OK` — resumen en estado `Published` | Publica el Tour Summary, que se genera en estado `Draft` al cerrar el tour. |
+| `/api/v1/tour-summaries/{id}` | GET | `GET /api/v1/tour-summaries/{id}` | Path: `id` | `200 OK` — Tour Summary | Obtiene un Tour Summary. 404 si no existe. |
+| `/api/v1/tour-summaries/group/{groupId}` | GET | `GET /api/v1/tour-summaries/group/{groupId}` | Path: `groupId` | `200 OK` — Tour Summary del grupo | Obtiene el resumen del grupo; el Adventure Tourist recibe una versión reducida. |
+| `/api/v1/tour-summaries/agency/{agencyId}` | GET | `GET /api/v1/tour-summaries/agency/{agencyId}` | Path: `agencyId` | `200 OK` — lista de resúmenes | Lista los Tour Summaries de la agencia. |
+
+Los criterios de respuesta se mantienen respecto del Sprint 3: los endpoints de creación responden `201 Created` y los de consulta y actualización `200 OK`; ante datos inválidos, `400 Bad Request`; sin token, `401 Unauthorized`; con un rol no autorizado, `403 Forbidden`; si el recurso no existe en la agencia, `404 Not Found`; y si se incumple una regla de negocio, `409 Conflict`. Los mensajes de error se devuelven localizados en inglés o español según el encabezado `Accept-Language`.
+
+A continuación se muestran capturas de la interacción con la documentación en Scalar, ejecutada en el entorno local con los datos de demostración, que recorren el inicio de sesión con JWT y el flujo de operación en ruta del grupo `Huayhuash Summit Team`: registro de la información de salud, ingesta de telemetría, sincronización del lote en el checkpoint, progreso del grupo y alertas generadas por el servidor.
+
+![Inicio de sesión ejecutado desde Scalar](../assets/images/chapter-5/sprint3-scalar-sign-in.png)
+
+*Figura 5.2.4.6-1. Ejecución de `POST /api/v1/authentication/sign-in` con el usuario `admin@vitaltrek.demo`: respuesta `200 OK` con el perfil del usuario y el token bearer JWT que autoriza las solicitudes posteriores.*
+
+![Registro de la información de salud del participante](../assets/images/chapter-5/sprint4-scalar-health-information.png)
+
+*Figura 5.2.4.6-2. Ejecución de `PUT /api/v1/participant-preparations/1/health-information` con la cuenta del Adventure Tourist: respuesta `200 OK` con `healthNotes` registrado y la preparación en estado `ready`, corrección del Problema #3 de la sección 5.3.3.*
+
+![Ingesta de telemetría capturada sin cobertura](../assets/images/chapter-5/sprint4-scalar-telemetry.png)
+
+*Figura 5.2.4.6-3. Ejecución de `POST /api/v1/tracking-sessions/1/telemetry-records` con la cuenta del Field Guide (US18): la lectura se almacena con su `clientRecordId` y su hora de captura y de sincronización; el reenvío del mismo registro no genera duplicados.*
+
+![Sincronización de un lote offline en el checkpoint](../assets/images/chapter-5/sprint4-scalar-sync-batch.png)
+
+*Figura 5.2.4.6-4. Ejecución de `POST /api/v1/sync-batches` en el checkpoint `Llamac Base Camp` (US21, US22 y TS08): respuesta `202 Accepted` con dos lecturas y un paso por checkpoint aceptados, y el lote evaluado en el servidor.*
+
+![Reenvío de un lote con registros ya sincronizados](../assets/images/chapter-5/sprint4-scalar-sync-batch-duplicate.png)
+
+*Figura 5.2.4.6-5. Reenvío de los mismos registros en un nuevo lote: los tres identificadores se reportan en `duplicateRecordIds` y no se almacenan de nuevo, lo que garantiza la sincronización idempotente.*
+
+![Lote rechazado por no registrar la llegada al checkpoint](../assets/images/chapter-5/sprint4-scalar-sync-batch-conflict.png)
+
+*Figura 5.2.4.6-6. Lote enviado en el checkpoint 2 sin un paso registrado: respuesta `409 Conflict` con el código `SyncBatch.CheckpointArrivalRequired` y el mensaje localizado en español.*
+
+![Progreso del grupo después de la sincronización](../assets/images/chapter-5/sprint4-scalar-progress.png)
+
+*Figura 5.2.4.6-7. Ejecución de `GET /api/v1/tracking-sessions/1/progress` (US20 y US23): un checkpoint confirmado de cinco, progreso estimado de 20 % y `Laguna Mituco` como siguiente checkpoint.*
+
+![Alertas tempranas generadas por el servidor](../assets/images/chapter-5/sprint4-scalar-alerts.png)
+
+*Figura 5.2.4.6-8. Ejecución de `GET /api/v1/early-warning-alerts` (US24, US25 y US26): alerta `vital_sign_anomaly` de severidad `high` generada por la regla `heart_rate_outside_baseline`, con la evidencia de 165 bpm frente al rango base de 50 a 140 bpm y la referencia a la lectura de origen.*
+
+![Declaración de emergencia del incidente](../assets/images/chapter-5/sprint4-scalar-incidents.png)
+
+*Figura 5.2.4.6-9. Ejecución de `PATCH /api/v1/incidents/1/declare-emergency` con la cuenta del Operations Administrator (US27 y US28): el incidente médico, reportado a partir de la alerta 1 y confirmado por el Field Guide, pasa a `emergency_declared` y el historial `statusChanges` registra cada transición con su autor y fecha.*
+
+![Notificación de emergencia enviada mediante Resend](../assets/images/chapter-5/sprint4-scalar-notification.png)
+
+*Figura 5.2.4.6-10. Ejecución de `POST /api/v1/incidents/1/notifications` (US29): el servicio externo Resend acepta el correo dirigido a una cuenta del personal de la agencia incluida en la lista autorizada; la respuesta `201 Created` muestra el estado `accepted` y el identificador `providerMessageId` asignado por el proveedor.*
+
+![Cierre del tour y generación del Tour Summary](../assets/images/chapter-5/sprint4-scalar-tour-summary.png)
+
+*Figura 5.2.4.6-11. Ejecución de `POST /api/v1/tour-summaries` con la cuenta del Field Guide (US31 y US32): el tour se cierra con la devolución de los cinco wearables y el Tour Summary se genera en estado `Draft` con 5 participantes, 1 de 5 checkpoints alcanzados, 2 alertas reconocidas y 1 incidente, sin incidentes abiertos al cierre.*
+
+**Commits relacionados con la documentación de servicios:**
+
+| Commit Id | Commit Message | Committed on (Date) |
+| --- | --- | --- |
+| `3a5c3f6` | feat(iam): add IAM bounded context with JWT authentication (metadatos OpenAPI localizados) | 2026-10-29 |
+| `b277e49` | refactor(shared): centralize localized API error handling (respuestas de error localizadas en la especificación) | 2026-11-25 |
+| `6287d84` | feat(field-tracking): start prepared expeditions atomically. | 2026-11-25 |
+| `130925b` | feat(field-tracking): add idempotent telemetry ingestion. | 2026-11-25 |
+| `9a6f2c7` | feat(field-tracking): expose persisted expedition progress by role. | 2026-11-25 |
+| `4254335` | feat(checkpoint-sync): receive offline sync batches in one transaction. | 2026-11-26 |
+| `b3d01ba` | feat(safety-monitoring): evaluate accepted sync batch readings on the server | 2026-11-26 |
+| `790f7ae` | feat(incident-response): add explicit incident workflow, evacuation actions and notification port | 2026-11-27 |
+| `ed7ab95` | feat(expedition-setup): add participant health information and guide operational codes | 2026-11-27 |
+| `2750ceb` | feat(tour-closure): integrate cross-context closure rules and server-side summary aggregation | 2026-11-28 |
+| `b341b1c` | feat(api): complete tour closure and integrate Resend | 2026-11-29 |
+
+#### 5.2.4.7. Software Deployment Evidence for Sprint Review
+
+En el Sprint 4 se publican las versiones finales de los tres productos de la solución. Las plataformas y las URL públicas se mantienen respecto del Sprint 3; las actividades del Sprint comprenden la integración en `main` de los cambios acumulados en `develop` mediante ramas `release/*`, la configuración en Render de las variables del servicio externo Resend y los nuevos despliegues de producción.
+
+| Producto | Plataforma | Repositorio | URL pública |
+| --- | --- | --- | --- |
+| Landing Page | Vercel | [landing-page](https://github.com/1ASI0729-2620-16712-G4-Nexatech/landing-page) | https://landing-page-mrca1.vercel.app/ |
+| Web Applications | Vercel | [web-applications](https://github.com/1ASI0729-2620-16712-G4-Nexatech/web-applications) | https://web-applications-vert.vercel.app/ |
+| RESTful Web Services | Render (Web Service con Docker) | [vitaltrek-backend](https://github.com/1ASI0729-2620-16712-G4-Nexatech/vitaltrek-backend) | https://vitaltrek-backend.onrender.com/scalar |
+| Base de datos | Railway MySQL (plan Starter) | — | Acceso privado mediante credenciales |
+| Servicio de correo | Resend | — | Acceso mediante clave de API configurada en Render |
+
+**Pasos del despliegue del RESTful Web Services**
+
+1. Creación de la cuenta en Resend, verificación del remitente y generación de la clave de API que utiliza el adaptador de notificaciones.
+
+2. Preparación de la versión en la rama `release/v1.1.0` desde `develop`, con los bounded contexts completados en el Sprint 4. La rama se integra en `main` y `develop` mediante Pull Requests y `main` se etiqueta como `v1.1.0`.
+3. Registro en el Web Service `vitaltrek-api` de Render de las variables `RESEND_API_KEY` y `NOTIFICATION_FROM`, y de la lista de destinatarios autorizados `NOTIFICATION_ALLOWED_RECIPIENTS` (correos separados por comas), junto con las variables de base de datos y de firma JWT configuradas en el Sprint 3.
+
+4. Construcción de la imagen Docker e inicio del contenedor: la aplicación aplica las migraciones del Sprint 4 (lotes de sincronización, evidencia de alertas, flujo de incidentes, información de salud y cierre del tour) sobre la base de datos de Railway.
+
+5. Verificación del servicio en https://vitaltrek-backend.onrender.com/scalar: los 80 endpoints aparecen documentados y el envío de una notificación de prueba es aceptado por Resend (sección 5.2.4.6).
+
+**Pasos del despliegue de las Web Applications**
+
+1. Creación de la rama `release/v1.2.0` desde `develop`, con la integración de seguimiento, sincronización, alertas, incidentes y cierre del tour, y su integración en `main` y `develop` con la etiqueta `v1.2.0` en `main`.
+2. Despliegue automático de producción en Vercel a partir del commit de `Release/v1.2.0` en la rama `main`, con la variable `VITE_VITALTREK_API_URL` configurada en el Sprint 3.
+
+3. Verificación en https://web-applications-vert.vercel.app/ del flujo completo con las cuentas de demostración: inicio del tour, sincronización, alerta, incidente y cierre.
+
+**Pasos del despliegue del Landing Page**
+
+1. Integración en `develop` de los cambios publicados directamente en `main` al cierre del Sprint 3 (`57ad896` y `415b8af`), para alinear ambas ramas según GitFlow.
+2. Incorporación del Video About-the-Team en el Landing Page, creación de la rama `release/v1.2.0`, integración en `main` mediante Pull Request y etiqueta `v1.2.0`.
+3. Despliegue automático de producción en Vercel y verificación de los videos incrustados y de los enlaces a las Web Applications.
+
+#### 5.2.4.8. Team Collaboration Insights during Sprint
+
+Durante el Sprint 4, el equipo trabajó sobre los repositorios [vitaltrek-backend](https://github.com/1ASI0729-2620-16712-G4-Nexatech/vitaltrek-backend), [web-applications](https://github.com/1ASI0729-2620-16712-G4-Nexatech/web-applications) y [landing-page](https://github.com/1ASI0729-2620-16712-G4-Nexatech/landing-page), aplicando GitFlow: `develop` como rama de integración, una feature branch por bounded context y un Pull Request hacia `develop` por cada una. A diferencia del Sprint 3, cada integrante implementó su bounded context de extremo a extremo, en el RESTful Web Services y en las Web Applications. A continuación se resume la contribución de cada integrante.
+
+| Integrante | Contribución en el Sprint 4 | Evidencia de GitHub |
+| --- | --- | --- |
+| Cayanchi Avila, Milenko Rubén (`MaxghZZ`) | Implementó en el backend la autenticación con JWT del bounded context IAM (registro de agencias, inicio de sesión y autorización por rol), el control de acceso al seguimiento, el inicio atómico de las sesiones, la ingesta idempotente de telemetría, la proyección del progreso por rol y el manejo centralizado de errores localizados. En las Web Applications integró el seguimiento de expediciones, completó la sincronización offline por lotes y conectó el cierre del tour y los resúmenes. Integró en `develop` el cierre del tour junto con el adaptador de Resend, sincronizó las correcciones de despliegue de AV2 e integró los Pull Requests #24 y #26 del backend. Commits representativos: `3a5c3f6`, `9c4a107`, `6287d84`, `130925b`, `9a6f2c7`, `b277e49`, `6d231ce`, `4dcc24a`, `b341b1c`, `8ea5c96`. | **vitaltrek-backend:** [#2](https://github.com/1ASI0729-2620-16712-G4-Nexatech/vitaltrek-backend/pull/2), [#17](https://github.com/1ASI0729-2620-16712-G4-Nexatech/vitaltrek-backend/pull/17), [#18](https://github.com/1ASI0729-2620-16712-G4-Nexatech/vitaltrek-backend/pull/18), [#19](https://github.com/1ASI0729-2620-16712-G4-Nexatech/vitaltrek-backend/pull/19), [#20](https://github.com/1ASI0729-2620-16712-G4-Nexatech/vitaltrek-backend/pull/20), [#21](https://github.com/1ASI0729-2620-16712-G4-Nexatech/vitaltrek-backend/pull/21), [#22](https://github.com/1ASI0729-2620-16712-G4-Nexatech/vitaltrek-backend/pull/22), [#23](https://github.com/1ASI0729-2620-16712-G4-Nexatech/vitaltrek-backend/pull/23), [#27](https://github.com/1ASI0729-2620-16712-G4-Nexatech/vitaltrek-backend/pull/27)<br>**web-applications:** [#19](https://github.com/1ASI0729-2620-16712-G4-Nexatech/web-applications/pull/19), [#20](https://github.com/1ASI0729-2620-16712-G4-Nexatech/web-applications/pull/20), [#21](https://github.com/1ASI0729-2620-16712-G4-Nexatech/web-applications/pull/21), [#25](https://github.com/1ASI0729-2620-16712-G4-Nexatech/web-applications/pull/25) |
+| Herrera Enriquez, Diego Fernando (`DerDFHE`) | Implementó la evaluación de riesgo en el servidor: evidencia de alertas con identidad única, reglas de seguridad, evaluación de las lecturas de cada lote sincronizado, transiciones auditadas, proceso periódico de evaluación de retrasos y alcance de las alertas por grupos del usuario. En las Web Applications reemplazó las reglas de riesgo del cliente por el consumo del API de alertas y aplicó las correcciones de la validación sobre la duración de las rutas, las ventanas de tiempo y los requisitos de las rutas en borrador. Commits representativos: `9c61b7d`, `b3d01ba`, `77a53e0`, `8d16fda`, `2cb2333`, `909fa98`, `60bef68`, `5fe08c8`, `f73a80f`, `0c830a3`. | **vitaltrek-backend:** [#25](https://github.com/1ASI0729-2620-16712-G4-Nexatech/vitaltrek-backend/pull/25)<br>**web-applications:** [#22](https://github.com/1ASI0729-2620-16712-G4-Nexatech/web-applications/pull/22), [#23](https://github.com/1ASI0729-2620-16712-G4-Nexatech/web-applications/pull/23) |
+| León Naupari, Jorge Mateo (`mateool10`) | Implementó el flujo explícito de incidentes (confirmar, descartar, declarar emergencia, resolver y cerrar) con su historial, las acciones de evacuación, el puerto de notificación y la referencia a la alerta de origen mediante la capa anticorrupción; agregó la información de salud del participante y los códigos operativos de los guías, con su migración para MySQL 8 y pruebas de aceptación. En las Web Applications conectó incidentes, evacuaciones y notificaciones con el API y vinculó el alta del guía con la creación de su cuenta. Commits representativos: `95eedb4`, `790f7ae`, `ed7ab95`, `119dfbe`, `0b32608`, `9e5b0a9`, `f574224`, `f71d93f`, `07d5a42`, `e8f2988`. | **vitaltrek-backend:** [#26](https://github.com/1ASI0729-2620-16712-G4-Nexatech/vitaltrek-backend/pull/26)<br>**web-applications:** [#24](https://github.com/1ASI0729-2620-16712-G4-Nexatech/web-applications/pull/24) |
+| Mendoza Blanco, Ariel Roberto (`Trepequiper`) | Implementó el adaptador HTTP del servicio externo Resend para las notificaciones por correo (opciones de configuración sin credenciales, payloads, cliente HTTP tipado y registro en `Program.cs`) con sus pruebas de envío y de estado de entrega. Implementó las reglas de cierre del tour entre contextos, la autorización IAM del cierre y la agregación del Tour Summary en el servidor, con sus pruebas. Su trabajo se integró en `develop` mediante el PR #27. Commits representativos: `07c3c14`, `abcb812`, `39d6bb3`, `6bda5b8`, `116b200`, `2750ceb`, `bedf149`. | **vitaltrek-backend:** ramas `feature/external-notification-provider` y `feature/tour-closure-integration`, integradas mediante [#27](https://github.com/1ASI0729-2620-16712-G4-Nexatech/vitaltrek-backend/pull/27) |
+| Rodriguez Rojas, Miler Alexander (`Miler2003`) | Implementó la sincronización offline por lotes en el backend: recepción de lotes en una sola transacción, validación de registros y de la secuencia de paso por checkpoint, exigencia de una llegada válida y migración de las tablas de lotes. En las Web Applications envió las colas offline al API de lotes y recuperó los lotes pendientes al reabrir la sincronización. Commits representativos: `4254335`, `72f4db1`, `7bae185`, `eaf32fc`, `6d040a9`, `09c143e`. | **vitaltrek-backend:** [#24](https://github.com/1ASI0729-2620-16712-G4-Nexatech/vitaltrek-backend/pull/24) (publicado desde la cuenta `maxrodev`)<br>**web-applications:** rama `feature/checkpoint-batch-sync`, integrada mediante [#21](https://github.com/1ASI0729-2620-16712-G4-Nexatech/web-applications/pull/21) |
 
 ## 5.3. Validation Interviews
 
@@ -1386,10 +1772,10 @@ En esta sección se presentan los registros de las entrevistas de validación re
 | --- | --- |
 | **Nombre** | Renzo |
 | **Apellidos** | Huaman Baldera |
-| **Edad** | 27 |
+| **Edad** | 27 años |
 | **Distrito** | Huamanga, Ayacucho |
 | **Rol** | Administrador |
-| **Dispositivo y navegador** | computadora, google chrome |
+| **Dispositivo y navegador** | Computadora, Google Chrome |
 | **Evidencias** | ![Entrevista de validación 1 del segmento 1](../assets/images/chapter-5/validation/Validacion1Segmento1.png) |
 | **Link** | [Ver Video](https://upcedupe-my.sharepoint.com/:v:/g/personal/u20241a827_upc_edu_pe/IQACaEOUd7bORImbT6vhGcXQARXICq3LYnzwYVQEP-Hv0e8?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=UrNtmm) |
 | **Timing donde inicia la entrevista** | 00:00 min |
@@ -1472,20 +1858,22 @@ En esta sección se presentan los registros de las entrevistas de validación re
 
 #### Resultados de las tareas por segmento
 
-Para cada segmento se consolida cuántos participantes completaron cada tarea, según lo registrado en el resumen de cada entrevista.
+Para cada segmento se consolida cuántos de los tres participantes completaron cada tarea, según lo registrado en el resumen de cada entrevista.
 
-| Tarea | Seg. 1 — Agencias (n = 2) | Seg. 2 — Turistas (n = 2) | Observación principal |
+| Tarea | Seg. 1 — Agencias (n = 3) | Seg. 2 — Turistas (n = 3) | Observación principal |
 | --- | --- | --- | --- |
-| Identificar la propuesta de valor en el Landing Page | 2 de 2 | 2 de 2 | Ambos segmentos comprendieron la propuesta de monitoreo por checkpoints en rutas sin cobertura móvil. |
-| Localizar planes y precios (Seg. 1) / beneficios para turistas (Seg. 2) | 2 de 2 | 1 de 2\* | Seg. 1: un participante identificó que una agencia con cinco grupos activos corresponde al plan Operator. |
-| Cambiar el idioma a inglés y volver a español | 2 de 2 | 1 de 2\* | Seg. 1: un participante señaló que sus mayoristas extranjeros se lo exigirían en inglés. |
-| Solicitar información o demostración (Seg. 1) / acceder a la aplicación (Seg. 2) | 1 de 2\* | 2 de 2 | Seg. 1: un participante esperaba un formulario de contacto en el Landing Page y solo encontró una dirección de correo. |
-| Iniciar sesión con la cuenta del rol asignado | 2 de 2 | 2 de 2 | — |
-| Registrar ruta y checkpoints con tiempos esperados (Seg. 1) / registrar contacto de emergencia y dar consentimiento (Seg. 2) | 2 de 2 | 1 de 2\* | Seg. 1: los dos participantes señalaron que las ventanas de tiempo se piden en minutos, mientras ellos planifican en horas. Seg. 2: un participante pidió poder ingresar por sí mismo sus datos personales y la ruta que va a recorrer. |
-| Crear grupo, asignar guía y registrar manifiesto (Seg. 1) / descargar información de la ruta offline (Seg. 2) | 2 de 2 | 1 de 2\* | Seg. 1: la lista de guías muestra solo nombres, sin un identificador para distinguir guías homónimos; un participante echó en falta un campo para datos de salud en el manifiesto. |
-| Consultar el progreso de un grupo en ruta (Seg. 1) / consultar ruta y checkpoints de la expedición (Seg. 2) | 1 de 2\* | 2 de 2 | Seg. 1: un participante no encontró una opción para exportar el historial del grupo. Seg. 2: un participante pidió ver su ubicación exacta y el progreso por tramos ya recorridos. |
+| Identificar la propuesta de valor en el Landing Page | 2 de 3\* | 2 de 3\* | Ambos segmentos comprendieron la propuesta de monitoreo por checkpoints en rutas sin cobertura móvil. |
+| Localizar planes y precios (Seg. 1) / beneficios para turistas (Seg. 2) | 2 de 3\* | 1 de 3\* | Seg. 1: un participante identificó que una agencia con cinco grupos activos corresponde al plan Operator. |
+| Cambiar el idioma a inglés y volver a español | 2 de 3\* | 1 de 3\* | Seg. 1: un participante señaló que sus mayoristas extranjeros se lo exigirían en inglés. |
+| Solicitar información o demostración (Seg. 1) / acceder a la aplicación (Seg. 2) | 1 de 3\* | 3 de 3 | Seg. 1: un participante esperaba un formulario de contacto en el Landing Page y solo encontró una dirección de correo. |
+| Iniciar sesión con la cuenta del rol asignado | 3 de 3 | 2 de 3\* | Seg. 2: un participante ingresó con una cuenta con datos de prueba precargados. |
+| Registrar ruta y checkpoints con tiempos esperados (Seg. 1) / registrar contacto de emergencia y dar consentimiento (Seg. 2) | 3 de 3 | 1 de 3\* | Seg. 1: dos participantes señalaron que las ventanas de tiempo se piden en minutos, mientras ellos planifican en horas. Seg. 2: un participante pidió poder ingresar por sí mismo sus datos personales y la ruta que va a recorrer. |
+| Crear grupo, asignar guía y registrar manifiesto (Seg. 1) / descargar información de la ruta offline (Seg. 2) | 3 de 3 (1 parcial) | 2 de 3\* | Seg. 1: un participante realizó la creación del grupo y la asignación del guía, sin el registro del manifiesto; la lista de guías muestra solo nombres y un participante echó en falta un campo para datos de salud. Seg. 2: un participante pidió mensajes más claros al descargar la información offline. |
+| Consultar el progreso de un grupo en ruta (Seg. 1) / consultar ruta y checkpoints de la expedición (Seg. 2) | 1 de 3\* | 3 de 3 | Seg. 1: un participante no encontró una opción para exportar el historial del grupo. Seg. 2: dos participantes pidieron ver su ubicación exacta y el avance hacia el siguiente checkpoint. |
 
-En las entrevistas registradas, los participantes de ambos segmentos completaron los flujos principales del Landing Page y de las Web Applications. En el Segmento 1, las fricciones se concentran en la unidad de las ventanas de tiempo (minutos en la interfaz, horas en la planificación de las agencias) y en la identificación de guías solo por nombre, problemas clasificados en la sección 5.3.3 con severidad 3 y 2 respectivamente. En el Segmento 2, un participante pidió ver su ubicación exacta y el progreso por tramos recorridos, y otro pidió poder registrar por sí mismo sus datos personales y su ruta.
+\* Los demás participantes del segmento no realizaron la tarea o esta no consta en el resumen de su entrevista.
+
+En las entrevistas registradas, los participantes de ambos segmentos completaron los flujos principales del Landing Page y de las Web Applications. En el Segmento 1, las fricciones se concentran en la unidad de las ventanas de tiempo (minutos en la interfaz, horas en la planificación de las agencias), en la identificación de guías solo por nombre y en la agrupación de opciones que un participante percibió como confusa; los problemas se clasifican en la sección 5.3.3. En el Segmento 2, dos participantes pidieron ver su ubicación exacta y el avance por tramos, uno pidió registrar por sí mismo sus datos personales y su ruta, y otro pidió mayor transparencia sobre el tiempo de almacenamiento de sus datos médicos. El primer participante del Segmento 2 recibió indicaciones del entrevistador durante la sesión, por lo que sus tareas se consideran completadas con asistencia y su apreciación sobre la facilidad de uso se interpreta con esa reserva.
 
 > Los resultados corresponden a la muestra de participantes de las sesiones de validación y no representan a todas las agencias o turistas del Perú.
 
@@ -1652,6 +2040,20 @@ En la pantalla de cuentas y guías conviven dos formularios independientes: uno 
 
 Presentar ambos formularios como pasos consecutivos de un mismo flujo de alta de guía, o permitir crear la cuenta directamente desde el guía recién registrado mediante una acción contextual. La corrección se registra en el Product Backlog como mejora de la User Story US13, Asignación del guía.
 
+
+#### Atención de los problemas en el Sprint 4
+
+Los seis problemas identificados se incorporaron al Sprint 4 como tasks de mejora por validación (sección 5.2.4.3) y se corrigieron en las Web Applications y en el RESTful Web Services.
+
+| # | Problema | Task | Corrección aplicada | Commits |
+| --- | --- | --- | --- | --- |
+| 1 | Las ventanas de tiempo esperadas se solicitan en minutos | T-88 | Las ventanas de tiempo se ingresan en horas y minutos y se convierten a minutos al guardarse. | `0c830a3` |
+| 2 | El estado de borrador de una ruta no comunica la acción necesaria para habilitarla | T-89 | La ruta en borrador muestra los requisitos pendientes y se separan los requisitos para habilitarla de los requisitos para iniciar el tour. | `ae4c104`, `f73a80f`, `0c830a3` |
+| 3 | El manifiesto de turistas no admite información de salud del participante | T-90 | La preparación del participante incluye un campo opcional de información de salud. | `ed7ab95`, `f71d93f` |
+| 4 | La duración estimada de la ruta se solicita en horas | T-89 | La duración de la ruta se ingresa en días y horas. | `f73a80f` |
+| 5 | La lista de guías de campo no permite distinguir entre guías homónimos | T-91 | Cada guía de campo cuenta con un código operativo que se muestra al asignarlo. | `ed7ab95` |
+| 6 | Registrar un guía de campo y crear su cuenta de acceso son dos acciones separadas | T-91 | El alta del guía continúa con la creación de su cuenta en un mismo flujo. | `07d5a42` |
+
 ## 5.4. Video About-the-Product
 
 El Video About-the-Product presenta VitalTrek a los visitantes del Landing Page que desean conocer el modelo de negocio y las características principales de la solución, así como a los usuarios de las Web Applications que desean conocer cómo realizar las tareas soportadas por el producto. El video resume el problema de supervisión de grupos en zonas sin cobertura, la propuesta de valor de VitalTrek para agencias y turistas, y muestra escenas de interacción con el Landing Page y la Web Application. Incluye al menos una opinión de un participante de cada segmento objetivo obtenida en las entrevistas de validación. El tono es serio, cercano y sereno, consistente con el tono de comunicación definido en las Style Guidelines de la sección 4.1.1.
@@ -1671,8 +2073,8 @@ El Video About-the-Product presenta VitalTrek a los visitantes del Landing Page 
 
 | Inicio (hh:mm:ss) | Sección | Contenido |
 | --- | --- | --- |
-| 00:00 min| Problema | Situación de las agencias y turistas cuando un grupo pierde la cobertura durante el recorrido. |
-| 01:00 min | Propuesta de valor | Presentación de VitalTrek: supervisión por checkpoints, telemetría offline y alertas. |
-| 02:30 min | Producto | Escenas de interacción con el Landing Page y la Web Application. |
-| 03:00 min | Testimonios | Opinión de un participante de cada segmento obtenida en las entrevistas de validación. |
-| 04:00 min | Call-To-Action | Invitación a solicitar una demostración o acceder a la aplicación. |
+| 00:00:00 | Problema | Situación de las agencias y turistas cuando un grupo pierde la cobertura durante el recorrido. |
+| 00:01:00 | Propuesta de valor | Presentación de VitalTrek: supervisión por checkpoints, telemetría offline y alertas. |
+| 00:02:30 | Producto | Escenas de interacción con el Landing Page y la Web Application. |
+| 00:03:00 | Testimonios | Opinión de un participante de cada segmento obtenida en las entrevistas de validación. |
+| 00:04:00 | Call-To-Action | Invitación a solicitar una demostración o acceder a la aplicación. |
